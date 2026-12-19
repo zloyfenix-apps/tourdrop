@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TourDrop — Live Package Tour Search &amp; Price Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1faf8;
+      --surface: rgba(255, 255, 255, 0.92);
+      --text: #0e1e20;
+      --muted: #4b6164;
+      --primary: #00897b;
+      --coral: #ff6b4a;
+      --border: #cfe7e3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(155deg, #d7f5ef 0%, #f1faf8 48%, #fff8ec 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 28px 18px 60px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      align-items: center; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; color: var(--primary); text-decoration: none; }
+    .badge { background: var(--coral); color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 700; }
+    .langs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lang-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 26px; margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0, 77, 64, 0.06);
+    }
+    h1 { margin: 0 0 10px; font-size: 32px; line-height: 1.2; }
+    h2 { margin-top: 0; color: var(--primary); }
+    p { line-height: 1.65; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+    .feature { background: #f8fdfc; border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .feature strong { display: block; margin-bottom: 6px; color: var(--text); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .btn {
+      display: inline-block; padding: 12px 20px; border-radius: 14px;
+      font-weight: 700; text-decoration: none;
+    }
+    .btn-primary { background: var(--coral); color: #fff; }
+    .btn-outline { border: 1px solid var(--primary); color: var(--primary); background: #fff; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">TourDrop <span class="badge">ZloyFenix Apps</span></a>
+      <div class="langs">
+        <button class="lang-btn" data-lang="pl" onclick="setLang('pl')">Polski</button>
+        <button class="lang-btn" data-lang="uk" onclick="setLang('uk')">Українська</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang('de')">Deutsch</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h1 id="hero-title"></h1>
+      <p id="hero-sub"></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#download" id="cta-play"></a>
+        <a class="btn btn-outline" href="privacy.html" id="cta-privacy"></a>
+        <a class="btn btn-outline" href="terms.html" id="cta-terms"></a>
+      </div>
+      <div class="grid" id="features-grid"></div>
+    </section>
+
+    <section class="card" id="download">
+      <h2 id="channels-title"></h2>
+      <p id="channels-body"></p>
+      <p><strong>Support:</strong> <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a></p>
+    </section>
+
+    <footer>
+      <div id="disclaimer"></div>
+      <div style="margin-top:10px;">
+        <a href="privacy.html" id="foot-privacy">Privacy Policy</a> ·
+        <a href="terms.html" id="foot-terms">Terms of Service</a>
+      </div>
+      <div style="margin-top:8px;">© 2026 ZloyFenix Apps · TourDrop</div>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      pl: {
+        heroTitle: "TourDrop — UrlopRadar i wyszukiwarka okazji wakacyjnych",
+        heroSub: "Porównuj na żywo oferty z Wakacje.pl, TUI i Itaka z wylotem z 13 lotnisk w Polsce. Włącz UrlopRadar i łap spadki cen przed innymi — z 0% marży.",
+        ctaPlay: "Google Play (wkrótce)",
+        ctaPrivacy: "Polityka prywatności",
+        ctaTerms: "Regulamin",
+        features: [
+          ["🔍 22 kraje i regiony", "Pełne drzewko krajów i kurortów, wszystkie 13 lotnisk w Polsce oraz 14 touroperatorów."],
+          ["📡 UrlopRadar", "Automatyczny monitoring cen i alerty spadków przez powiadomienia, e-mail lub Telegram (PRO)."],
+          ["✓ Weryfikacja ceny na żywo", "Sprawdzamy końcową cenę organizatora przed otwarciem rezerwacji (z uwzględnieniem TFG/TFP)."],
+          ["🌤️ Pogoda i historia 30 dni", "Prognoza powietrza i wody oraz wykres trendu ceny z ostatnich 30 dni."]
+        ],
+        channelsTitle: "Aplikacja i kanały",
+        channelsBody: "Wersja beta na Androida jest dostępna w testach zamkniętych przed premierą w Google Play. Pytania i zgłoszenia RODO:",
+        disclaimer: "TourDrop jest niezależnym serwisem monitoringu cen wycieczek i nie jest oficjalną aplikacją Wakacje.pl, TUI, Itaka ani Coral Travel.",
+        footPrivacy: "Polityka prywatności",
+        footTerms: "Regulamin"
+      },
+      uk: {
+        heroTitle: "TourDrop — живий пошук турів та Радар падіння цін",
+        heroSub: "Порівнюйте тури з Wakacje.pl, TUI та Itaka з вильотом із 13 аеропортів Польщі. Створюйте Радари цін і ловіть знижки першими — 0% націнки.",
+        ctaPlay: "Google Play (незабаром)",
+        ctaPrivacy: "Політика конфіденційності",
+        ctaTerms: "Умови використання",
+        features: [
+          ["🔍 22 країни та регіони", "Зручний вибір країн і курортів, усі 13 аеропортів Польщі та 14 туроператорів."],
+          ["📡 Цінові Радари", "Автоматичний моніторинг цін і сповіщення у додатку, на email або в Telegram (PRO)."],
+          ["✓ Жива перевірка ціни", "Перевіряємо актуальну ціну туроператора (включно з TFG/TFP) прямо перед бронюванням."],
+          ["🌤️ Погода та графік 30 днів", "Прогноз температури повітря й моря та 30-денна історія зміни цін."]
+        ],
+        channelsTitle: "Застосунок і канали",
+        channelsBody: "Бета-версія для Android проходить фінальне тестування перед релізом у Google Play. Контакт підтримки та запитів RODO:",
+        disclaimer: "TourDrop — незалежний сервіс моніторингу цін і не є офіційним додатком Wakacje.pl, TUI, Itaka чи Coral Travel.",
+        footPrivacy: "Політика конфіденційності",
+        footTerms: "Умови використання"
+      },
+      de: {
+        heroTitle: "TourDrop: Urlaub Radar & Live-Reisesuche",
+        heroSub: "Vergleiche Live-Angebote von Wakacje.pl, TUI und Itaka ab allen 13 polnischen Flughäfen. Aktiviere UrlaubRadar für sofortige Preissturz-Alarme – 0% Aufschlag.",
+        ctaPlay: "Google Play (bald verfügbar)",
+        ctaPrivacy: "Datenschutzerklärung",
+        ctaTerms: "Nutzungsbedingungen",
+        features: [
+          ["🔍 22 Länder & Regionen", "Hierarchische Auswahl von Ländern und Urlaubsregionen, 13 Abflughäfen & 14 Veranstalter."],
+          ["📡 UrlaubRadar", "Automatische Preisüberwachung mit Alarmen per App, E-Mail oder Telegram (PRO)."],
+          ["✓ Live-Preisprüfung", "Prüft den aktuellen Endpreis inklusive TFG/TFP direkt beim Reiseveranstalter."],
+          ["🌤️ Wetter & 30-Tage-Trend", "Luft- und Wassertemperaturen sowie 30-Tage-Preisverlauf pro Angebot."]
+        ],
+        channelsTitle: "App & Kanäle",
+        channelsBody: "Die Android-Beta befindet sich im Vorab-Test vor dem Google-Play-Launch. Support & DSGVO-Anfragen:",
+        disclaimer: "TourDrop ist ein unabhängiger Preisüberwachungsdienst und keine offizielle App von Wakacje.pl, TUI, Itaka oder Coral Travel.",
+        footPrivacy: "Datenschutzerklärung",
+        footTerms: "Nutzungsbedingungen"
+      },
+      en: {
+        heroTitle: "TourDrop — Live Package Tour Search & Price Radar",
+        heroSub: "Compare live offers from Wakacje.pl, TUI, and Itaka departing from all 13 Polish airports. Set Price Radars to catch drops first with 0% markup.",
+        ctaPlay: "Google Play (coming soon)",
+        ctaPrivacy: "Privacy Policy",
+        ctaTerms: "Terms of Service",
+        features: [
+          ["🔍 22 countries & regions", "Full Country → Region picker, all 13 Polish airports, and 14 tour operators."],
+          ["📡 Price Radars", "Automated monitoring with instant alerts in-app, via email, or Telegram (PRO)."],
+          ["✓ Live price verification", "Verifies real-time operator pricing (incl. TFG/TFP) right before booking."],
+          ["🌤️ Weather & 30-day history", "Air & sea temperature forecasts plus 30-day price trend charts."]
+        ],
+        channelsTitle: "App & Channels",
+        channelsBody: "Android beta is currently in pre-release testing ahead of Google Play launch. Support & GDPR/RODO inquiries:",
+        disclaimer: "TourDrop is an independent tour price monitoring service and is not affiliated with Wakacje.pl, TUI, Itaka, or Coral Travel.",
+        footPrivacy: "Privacy Policy",
+        footTerms: "Terms of Service"
+      }
+    };
+
+    function setLang(lang) {
+      const t = I18N[lang] || I18N.en;
+      localStorage.setItem('td_lang', lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.getElementById('hero-title').textContent = t.heroTitle;
+      document.getElementById('hero-sub').textContent = t.heroSub;
+      document.getElementById('cta-play').textContent = t.ctaPlay;
+      document.getElementById('cta-privacy').textContent = t.ctaPrivacy;
+      document.getElementById('cta-terms').textContent = t.ctaTerms;
+      document.getElementById('channels-title').textContent = t.channelsTitle;
+      document.getElementById('channels-body').textContent = t.channelsBody;
+      document.getElementById('disclaimer').textContent = t.disclaimer;
+      document.getElementById('foot-privacy').textContent = t.footPrivacy;
+      document.getElementById('foot-terms').textContent = t.footTerms;
+      document.getElementById('features-grid').innerHTML = t.features
+        .map(([title, desc]) => `<div class="feature"><strong>${title}</strong><span>${desc}</span></div>`)
+        .join('');
+    }
+    const saved = localStorage.getItem('td_lang') || 'pl';
+    setLang(I18N[saved] ? saved : 'en');
+  </script>
+</body>
+</html>
