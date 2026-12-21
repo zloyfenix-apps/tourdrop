@@ -31,15 +31,14 @@
       align-items: center; justify-content: space-between;
       margin-bottom: 28px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; color: var(--primary); text-decoration: none; }
-    .brand-logo { height: 38px; width: 38px; border-radius: 10px; object-fit: contain; display: none; box-shadow: 0 4px 12px rgba(0, 137, 123, 0.16); }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; color: var(--primary); text-decoration: none; }
+    .brand-logo { height: 40px; width: 40px; border-radius: 10px; object-fit: cover; display: none; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0, 137, 123, 0.16); }
     .brand-monogram {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 10px;
       background: linear-gradient(135deg, var(--primary) 0%, #00695c 100%);
       color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0.03em;
     }
-    .badge { background: var(--coral); color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 700; }
     .langs { display: flex; gap: 8px; flex-wrap: wrap; }
     .lang-btn {
       border: 1px solid var(--border); background: #fff; color: var(--text);
@@ -108,7 +107,6 @@
         <img id="brand-logo" class="brand-logo" src="assets/logo_light.png" alt="TourDrop" />
         <span id="brand-fallback" class="brand-monogram" aria-hidden="true">TD</span>
         <span>TourDrop</span>
-        <span class="badge">ZloyFenix Apps</span>
       </a>
       <div class="langs">
         <button class="lang-btn" data-lang="pl" onclick="setLang('pl')">Polski</button>
@@ -183,11 +181,11 @@
       const fallback = document.getElementById('brand-fallback');
       if (!img) return;
       let triedAppIcon = false;
-      img.addEventListener('load', () => {
+      function showLogo() {
         img.style.display = 'block';
         if (fallback) fallback.style.display = 'none';
-      });
-      img.addEventListener('error', () => {
+      }
+      function handleLogoError() {
         if (!triedAppIcon) {
           triedAppIcon = true;
           img.src = 'assets/app_icon.png';
@@ -195,7 +193,13 @@
           img.style.display = 'none';
           if (fallback) fallback.style.display = 'inline-flex';
         }
-      });
+      }
+      img.addEventListener('load', showLogo);
+      img.addEventListener('error', handleLogoError);
+      if (img.complete) {
+        if (img.naturalWidth > 0) showLogo();
+        else handleLogoError();
+      }
     })();
 
     document.getElementById('link-fb-page').href = CHANNEL_URLS.facebookPage;
@@ -205,14 +209,14 @@
     const I18N = {
       pl: {
         heroTitle: "TourDrop — UrlopRadar i wyszukiwarka okazji wakacyjnych",
-        heroSub: "Porównuj na żywo oferty z Wakacje.pl, TUI i Itaka z wylotem z 13 lotnisk w Polsce. Włącz UrlopRadar i łap spadki cen przed innymi — z 0% marży.",
+        heroSub: "Porównuj na żywo oferty 14+ biur podróży (Wakacje.pl, TUI, Itaka i inne) z wylotem z 13 lotnisk w Polsce. Włącz UrlopRadar i łap spadki cen przed innymi — 0% prowizji.",
         ctaPlay: "Google Play (wkrótce)",
         ctaPrivacy: "Polityka prywatności",
         ctaTerms: "Regulamin",
         features: [
-          ["🔍 22 kraje i 14+ biur podróży", "Pełne drzewko krajów i kurortów, wszystkie 13 lotnisk w Polsce oraz porównanie ponad 14 biur podróży w Polsce (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! i inne)."],
+          ["🔍 22 kraje i 14+ biur podróży", "Pełne drzewko krajów i kurortów, wszystkie 13 lotnisk w Polsce oraz porównanie 14+ biur podróży w Polsce (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! i inne)."],
           ["📡 UrlopRadar", "Automatyczny monitoring cen i alerty spadków przez powiadomienia, e-mail lub Telegram (PRO)."],
-          ["✓ Weryfikacja ceny na żywo", "Sprawdzamy końcową cenę organizatora przed otwarciem rezerwacji (z uwzględnieniem TFG/TFP)."],
+          ["✓ Aktualna cena touroperatora", "Sprawdzamy końcową cenę organizatora przed otwarciem rezerwacji (z uwzględnieniem TFG/TFP) — zawsze 0% prowizji."],
           ["🌤️ Pogoda i historia 30 dni", "Prognoza powietrza i wody oraz wykres trendu ceny z ostatnich 30 dni."]
         ],
         channelsTitle: "Aplikacja i kanały",
@@ -227,14 +231,14 @@
       },
       uk: {
         heroTitle: "TourDrop — живий пошук турів та Радар падіння цін",
-        heroSub: "Порівнюйте тури з Wakacje.pl, TUI та Itaka з вильотом із 13 аеропортів Польщі. Створюйте Радари цін і ловіть знижки першими — 0% націнки.",
+        heroSub: "Порівнюйте тури від 14+ туроператорів Польщі (Wakacje.pl, TUI, Itaka та ін.) з вильотом із 13 аеропортів. Створюйте Радари цін і ловіть знижки першими — 0% націнки.",
         ctaPlay: "Google Play (незабаром)",
         ctaPrivacy: "Політика конфіденційності",
         ctaTerms: "Умови використання",
         features: [
           ["🔍 22 країни та 14+ туроператорів", "Зручний вибір країн і курортів, усі 13 аеропортів Польщі та порівняння 14+ туроператорів Польщі (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! та ін.)."],
           ["📡 Цінові Радари", "Автоматичний моніторинг цін і сповіщення у додатку, на email або в Telegram (PRO)."],
-          ["✓ Жива перевірка ціни", "Перевіряємо актуальну ціну туроператора (включно з TFG/TFP) прямо перед бронюванням."],
+          ["✓ Актуальна ціна туроператора", "Перевіряємо актуальну ціну туроператора (включно з TFG/TFP) прямо перед бронюванням — 0% націнки."],
           ["🌤️ Погода та графік 30 днів", "Прогноз температури повітря й моря та 30-денна історія зміни цін."]
         ],
         channelsTitle: "Застосунок і канали",
@@ -249,14 +253,14 @@
       },
       de: {
         heroTitle: "TourDrop: Urlaub Radar & Live-Reisesuche",
-        heroSub: "Vergleiche Live-Angebote von Wakacje.pl, TUI und Itaka ab allen 13 polnischen Flughäfen. Aktiviere UrlaubRadar für sofortige Preissturz-Alarme – 0% Aufschlag.",
+        heroSub: "Vergleiche Live-Angebote von 14+ polnischen Reiseveranstaltern (Wakacje.pl, TUI, Itaka u. a.) ab allen 13 polnischen Flughäfen. Aktiviere UrlaubRadar für sofortige Preissturz-Alarme – 0% Aufschlag.",
         ctaPlay: "Google Play (bald verfügbar)",
         ctaPrivacy: "Datenschutzerklärung",
         ctaTerms: "Nutzungsbedingungen",
         features: [
           ["🔍 22 Länder &amp; 14+ Veranstalter", "Hierarchische Auswahl von Ländern und Urlaubsregionen, 13 Abflughäfen &amp; Vergleich von 14+ polnischen Reiseveranstaltern (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! u. a.)."],
           ["📡 UrlaubRadar", "Automatische Preisüberwachung mit Alarmen per App, E-Mail oder Telegram (PRO)."],
-          ["✓ Live-Preisprüfung", "Prüft den aktuellen Endpreis inklusive TFG/TFP direkt beim Reiseveranstalter."],
+          ["✓ Aktueller Veranstalterpreis", "Prüft den aktuellen Endpreis inklusive TFG/TFP direkt beim Reiseveranstalter — 0% Aufschlag."],
           ["🌤️ Wetter & 30-Tage-Trend", "Luft- und Wassertemperaturen sowie 30-Tage-Preisverlauf pro Angebot."]
         ],
         channelsTitle: "App & Kanäle",
@@ -271,14 +275,14 @@
       },
       en: {
         heroTitle: "TourDrop — Live Package Tour Search & Price Radar",
-        heroSub: "Compare live offers from Wakacje.pl, TUI, and Itaka departing from all 13 Polish airports. Set Price Radars to catch drops first with 0% markup.",
+        heroSub: "Compare live offers from 14+ Polish tour operators (Wakacje.pl, TUI, Itaka & more) departing from all 13 Polish airports. Set Price Radars to catch drops first with 0% markup.",
         ctaPlay: "Google Play (coming soon)",
         ctaPrivacy: "Privacy Policy",
         ctaTerms: "Terms of Service",
         features: [
           ["🔍 22 countries &amp; 14+ operators", "Full Country → Region picker, all 13 Polish airports, and comparison of 14+ Polish tour operators (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! &amp; more)."],
           ["📡 Price Radars", "Automated monitoring with instant alerts in-app, via email, or Telegram (PRO)."],
-          ["✓ Live price verification", "Verifies real-time operator pricing (incl. TFG/TFP) right before booking."],
+          ["✓ Live operator pricing", "Verifies real-time operator pricing (incl. TFG/TFP) right before booking — always 0% markup."],
           ["🌤️ Weather & 30-day history", "Air & sea temperature forecasts plus 30-day price trend charts."]
         ],
         channelsTitle: "App & Channels",
@@ -295,7 +299,7 @@
 
     function setLang(lang) {
       const t = I18N[lang] || I18N.en;
-      localStorage.setItem('td_lang', lang);
+      try { localStorage.setItem('td_lang', lang); } catch (_) {}
       document.documentElement.lang = lang;
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
       document.getElementById('hero-title').textContent = t.heroTitle;
@@ -316,8 +320,9 @@
         .map(([title, desc]) => `<div class="feature"><strong>${title}</strong><span>${desc}</span></div>`)
         .join('');
     }
-    const saved = localStorage.getItem('td_lang') || 'pl';
-    setLang(I18N[saved] ? saved : 'en');
+    let saved = 'pl';
+    try { saved = localStorage.getItem('td_lang') || 'pl'; } catch (_) {}
+    setLang(I18N[saved] ? saved : 'pl');
   </script>
 </body>
 </html>
