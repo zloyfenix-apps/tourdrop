@@ -31,7 +31,14 @@
       align-items: center; justify-content: space-between;
       margin-bottom: 28px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; color: var(--primary); text-decoration: none; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; color: var(--primary); text-decoration: none; }
+    .brand-logo { height: 38px; width: 38px; border-radius: 10px; object-fit: contain; display: none; box-shadow: 0 4px 12px rgba(0, 137, 123, 0.16); }
+    .brand-monogram {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary) 0%, #00695c 100%);
+      color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0.03em;
+    }
     .badge { background: var(--coral); color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 700; }
     .langs { display: flex; gap: 8px; flex-wrap: wrap; }
     .lang-btn {
@@ -47,16 +54,49 @@
     h1 { margin: 0 0 10px; font-size: 32px; line-height: 1.2; }
     h2 { margin-top: 0; color: var(--primary); }
     p { line-height: 1.65; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
     .feature { background: #f8fdfc; border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
     .feature strong { display: block; margin-bottom: 6px; color: var(--text); }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
     .btn {
-      display: inline-block; padding: 12px 20px; border-radius: 14px;
-      font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 14px;
+      font-weight: 700; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 77, 64, 0.10); }
     .btn-primary { background: var(--coral); color: #fff; }
     .btn-outline { border: 1px solid var(--primary); color: var(--primary); background: #fff; }
+    .channels-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0;
+    }
+    @media (max-width: 720px) {
+      .channels-grid { grid-template-columns: 1fr; }
+    }
+    .channel-btn {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px; border-radius: 16px; text-decoration: none;
+      border: 1px solid var(--border); background: #f8fdfc; color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .channel-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(0, 137, 123, 0.10);
+    }
+    .channel-icon {
+      flex-shrink: 0; width: 38px; height: 38px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: #fff;
+    }
+    .channel-icon--fb { background: #1877f2; }
+    .channel-icon--group { background: var(--primary); }
+    .channel-icon--tg { background: #229ed9; }
+    .channel-meta { display: flex; flex-direction: column; min-width: 0; }
+    .channel-meta strong { font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .channel-meta span { font-size: 12px; color: var(--muted); }
     footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
     footer a { color: var(--primary); text-decoration: none; font-weight: 600; margin: 0 8px; }
   </style>
@@ -64,7 +104,12 @@
 <body>
   <div class="container">
     <header>
-      <a class="brand" href="index.html">TourDrop <span class="badge">ZloyFenix Apps</span></a>
+      <a class="brand" href="index.html">
+        <img id="brand-logo" class="brand-logo" src="assets/logo_light.png" alt="TourDrop" />
+        <span id="brand-fallback" class="brand-monogram" aria-hidden="true">TD</span>
+        <span>TourDrop</span>
+        <span class="badge">ZloyFenix Apps</span>
+      </a>
       <div class="langs">
         <button class="lang-btn" data-lang="pl" onclick="setLang('pl')">Polski</button>
         <button class="lang-btn" data-lang="uk" onclick="setLang('uk')">Українська</button>
@@ -87,6 +132,29 @@
     <section class="card" id="download">
       <h2 id="channels-title"></h2>
       <p id="channels-body"></p>
+      <div class="channels-grid">
+        <a class="channel-btn" id="link-fb-page" href="https://www.facebook.com/profile.php?id=61597450545067" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon channel-icon--fb" aria-hidden="true">f</span>
+          <span class="channel-meta">
+            <strong>UrlopRadar by TourDrop</strong>
+            <span id="label-fb-page">Facebook Page</span>
+          </span>
+        </a>
+        <a class="channel-btn" id="link-fb-group" href="https://www.facebook.com/groups/1513387174042665/" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon channel-icon--group" aria-hidden="true">G</span>
+          <span class="channel-meta">
+            <strong id="title-fb-group">UrlopRadar — Grupa</strong>
+            <span id="label-fb-group">Facebook Group</span>
+          </span>
+        </a>
+        <a class="channel-btn" id="link-tg-channel" href="https://t.me/TourDropUA" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon channel-icon--tg" aria-hidden="true">✈</span>
+          <span class="channel-meta">
+            <strong>@TourDropUA</strong>
+            <span id="label-tg-channel">Telegram Channel</span>
+          </span>
+        </a>
+      </div>
       <p><strong>Support:</strong> <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a></p>
     </section>
 
@@ -101,6 +169,39 @@
   </div>
 
   <script>
+    // === Configurable Marketing Channel URLs ===
+    // Update these links before publishing or submitting for TravelLead.pl review.
+    const CHANNEL_URLS = {
+      facebookPage: "https://www.facebook.com/profile.php?id=61597450545067",
+      facebookGroup: "https://www.facebook.com/groups/1513387174042665/",
+      telegramChannel: "https://t.me/TourDropUA"
+    };
+
+    // === Header Logo Loader (assets/logo_light.png -> assets/app_icon.png -> text fallback) ===
+    (function initBrandLogo() {
+      const img = document.getElementById('brand-logo');
+      const fallback = document.getElementById('brand-fallback');
+      if (!img) return;
+      let triedAppIcon = false;
+      img.addEventListener('load', () => {
+        img.style.display = 'block';
+        if (fallback) fallback.style.display = 'none';
+      });
+      img.addEventListener('error', () => {
+        if (!triedAppIcon) {
+          triedAppIcon = true;
+          img.src = 'assets/app_icon.png';
+        } else {
+          img.style.display = 'none';
+          if (fallback) fallback.style.display = 'inline-flex';
+        }
+      });
+    })();
+
+    document.getElementById('link-fb-page').href = CHANNEL_URLS.facebookPage;
+    document.getElementById('link-fb-group').href = CHANNEL_URLS.facebookGroup;
+    document.getElementById('link-tg-channel').href = CHANNEL_URLS.telegramChannel;
+
     const I18N = {
       pl: {
         heroTitle: "TourDrop — UrlopRadar i wyszukiwarka okazji wakacyjnych",
@@ -109,13 +210,17 @@
         ctaPrivacy: "Polityka prywatności",
         ctaTerms: "Regulamin",
         features: [
-          ["🔍 22 kraje i regiony", "Pełne drzewko krajów i kurortów, wszystkie 13 lotnisk w Polsce oraz 14 touroperatorów."],
+          ["🔍 22 kraje i 14+ biur podróży", "Pełne drzewko krajów i kurortów, wszystkie 13 lotnisk w Polsce oraz porównanie ponad 14 biur podróży w Polsce (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! i inne)."],
           ["📡 UrlopRadar", "Automatyczny monitoring cen i alerty spadków przez powiadomienia, e-mail lub Telegram (PRO)."],
           ["✓ Weryfikacja ceny na żywo", "Sprawdzamy końcową cenę organizatora przed otwarciem rezerwacji (z uwzględnieniem TFG/TFP)."],
           ["🌤️ Pogoda i historia 30 dni", "Prognoza powietrza i wody oraz wykres trendu ceny z ostatnich 30 dni."]
         ],
         channelsTitle: "Aplikacja i kanały",
-        channelsBody: "Wersja beta na Androida jest dostępna w testach zamkniętych przed premierą w Google Play. Pytania i zgłoszenia RODO:",
+        channelsBody: "Wersja beta na Androida jest dostępna w testach zamkniętych przed premierą w Google Play. Codzienne sprawdzone okazje publikujemy również na naszych kanałach społecznościowych. Pytania i zgłoszenia RODO:",
+        fbPageLabel: "Strona na Facebooku",
+        fbGroupTitle: "UrlopRadar — Grupa",
+        fbGroupLabel: "Grupa na Facebooku",
+        tgChannelLabel: "Kanał Telegram (UKR/PL)",
         disclaimer: "TourDrop jest niezależnym serwisem monitoringu cen wycieczek i nie jest oficjalną aplikacją Wakacje.pl, TUI, Itaka ani Coral Travel.",
         footPrivacy: "Polityka prywatności",
         footTerms: "Regulamin"
@@ -127,13 +232,17 @@
         ctaPrivacy: "Політика конфіденційності",
         ctaTerms: "Умови використання",
         features: [
-          ["🔍 22 країни та регіони", "Зручний вибір країн і курортів, усі 13 аеропортів Польщі та 14 туроператорів."],
+          ["🔍 22 країни та 14+ туроператорів", "Зручний вибір країн і курортів, усі 13 аеропортів Польщі та порівняння 14+ туроператорів Польщі (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! та ін.)."],
           ["📡 Цінові Радари", "Автоматичний моніторинг цін і сповіщення у додатку, на email або в Telegram (PRO)."],
           ["✓ Жива перевірка ціни", "Перевіряємо актуальну ціну туроператора (включно з TFG/TFP) прямо перед бронюванням."],
           ["🌤️ Погода та графік 30 днів", "Прогноз температури повітря й моря та 30-денна історія зміни цін."]
         ],
         channelsTitle: "Застосунок і канали",
-        channelsBody: "Бета-версія для Android проходить фінальне тестування перед релізом у Google Play. Контакт підтримки та запитів RODO:",
+        channelsBody: "Бета-версія для Android проходить фінальне тестування перед релізом у Google Play. Щоденні добірки турів із перевіреною ціною також публікуємо в наших каналах. Контакт підтримки та запитів RODO:",
+        fbPageLabel: "Сторінка у Facebook",
+        fbGroupTitle: "UrlopRadar — Спільнота",
+        fbGroupLabel: "Група у Facebook",
+        tgChannelLabel: "Telegram-канал",
         disclaimer: "TourDrop — незалежний сервіс моніторингу цін і не є офіційним додатком Wakacje.pl, TUI, Itaka чи Coral Travel.",
         footPrivacy: "Політика конфіденційності",
         footTerms: "Умови використання"
@@ -145,13 +254,17 @@
         ctaPrivacy: "Datenschutzerklärung",
         ctaTerms: "Nutzungsbedingungen",
         features: [
-          ["🔍 22 Länder & Regionen", "Hierarchische Auswahl von Ländern und Urlaubsregionen, 13 Abflughäfen & 14 Veranstalter."],
+          ["🔍 22 Länder &amp; 14+ Veranstalter", "Hierarchische Auswahl von Ländern und Urlaubsregionen, 13 Abflughäfen &amp; Vergleich von 14+ polnischen Reiseveranstaltern (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! u. a.)."],
           ["📡 UrlaubRadar", "Automatische Preisüberwachung mit Alarmen per App, E-Mail oder Telegram (PRO)."],
           ["✓ Live-Preisprüfung", "Prüft den aktuellen Endpreis inklusive TFG/TFP direkt beim Reiseveranstalter."],
           ["🌤️ Wetter & 30-Tage-Trend", "Luft- und Wassertemperaturen sowie 30-Tage-Preisverlauf pro Angebot."]
         ],
         channelsTitle: "App & Kanäle",
-        channelsBody: "Die Android-Beta befindet sich im Vorab-Test vor dem Google-Play-Launch. Support & DSGVO-Anfragen:",
+        channelsBody: "Die Android-Beta befindet sich im Vorab-Test vor dem Google-Play-Launch. Täglich geprüfte Urlaubsdeals teilen wir auch in unseren Kanälen. Support & DSGVO-Anfragen:",
+        fbPageLabel: "Facebook-Seite",
+        fbGroupTitle: "UrlopRadar — Gruppe",
+        fbGroupLabel: "Facebook-Gruppe",
+        tgChannelLabel: "Telegram-Kanal",
         disclaimer: "TourDrop ist ein unabhängiger Preisüberwachungsdienst und keine offizielle App von Wakacje.pl, TUI, Itaka oder Coral Travel.",
         footPrivacy: "Datenschutzerklärung",
         footTerms: "Nutzungsbedingungen"
@@ -163,13 +276,17 @@
         ctaPrivacy: "Privacy Policy",
         ctaTerms: "Terms of Service",
         features: [
-          ["🔍 22 countries & regions", "Full Country → Region picker, all 13 Polish airports, and 14 tour operators."],
+          ["🔍 22 countries &amp; 14+ operators", "Full Country → Region picker, all 13 Polish airports, and comparison of 14+ Polish tour operators (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! &amp; more)."],
           ["📡 Price Radars", "Automated monitoring with instant alerts in-app, via email, or Telegram (PRO)."],
           ["✓ Live price verification", "Verifies real-time operator pricing (incl. TFG/TFP) right before booking."],
           ["🌤️ Weather & 30-day history", "Air & sea temperature forecasts plus 30-day price trend charts."]
         ],
         channelsTitle: "App & Channels",
-        channelsBody: "Android beta is currently in pre-release testing ahead of Google Play launch. Support & GDPR/RODO inquiries:",
+        channelsBody: "Android beta is currently in pre-release testing ahead of Google Play launch. We also publish daily verified deals on our community channels. Support & GDPR/RODO inquiries:",
+        fbPageLabel: "Facebook Page",
+        fbGroupTitle: "UrlopRadar — Community",
+        fbGroupLabel: "Facebook Group",
+        tgChannelLabel: "Telegram Channel",
         disclaimer: "TourDrop is an independent tour price monitoring service and is not affiliated with Wakacje.pl, TUI, Itaka, or Coral Travel.",
         footPrivacy: "Privacy Policy",
         footTerms: "Terms of Service"
@@ -188,6 +305,10 @@
       document.getElementById('cta-terms').textContent = t.ctaTerms;
       document.getElementById('channels-title').textContent = t.channelsTitle;
       document.getElementById('channels-body').textContent = t.channelsBody;
+      document.getElementById('label-fb-page').textContent = t.fbPageLabel;
+      document.getElementById('title-fb-group').textContent = t.fbGroupTitle;
+      document.getElementById('label-fb-group').textContent = t.fbGroupLabel;
+      document.getElementById('label-tg-channel').textContent = t.tgChannelLabel;
       document.getElementById('disclaimer').textContent = t.disclaimer;
       document.getElementById('foot-privacy').textContent = t.footPrivacy;
       document.getElementById('foot-terms').textContent = t.footTerms;
