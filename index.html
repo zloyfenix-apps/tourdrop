@@ -1,328 +1,2540 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TourDrop — Live Package Tour Search &amp; Price Radar</title>
+  <title>TourDrop — UrlopRadar • Live Tour Price Radar</title>
+  <meta name="description" content="TourDrop (UrlopRadar) — compare 14+ Polish tour operators from 13 Polish airports and catch holiday price drops with 0% markup." />
+  <meta property="og:title" content="TourDrop — UrlopRadar • Price Drop Radar for Package Holidays" />
+  <meta property="og:description" content="Compare 14+ Polish tour operators departing from 13 Polish airports. Live operator prices with 0% markup." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zloyfenix-apps.github.io/tourdrop/" />
+  <meta property="og:image" content="https://zloyfenix-apps.github.io/tourdrop/assets/app_icon.png" />
+  <link rel="icon" type="image/png" href="assets/app_icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f1faf8;
-      --surface: rgba(255, 255, 255, 0.92);
-      --text: #0e1e20;
-      --muted: #4b6164;
-      --primary: #00897b;
+      --bg-deep: #061322;
+      --bg-mid: #0a1f36;
+      --bg-light: #0e2b4a;
+      --glass: rgba(15, 34, 58, 0.72);
+      --glass-strong: rgba(13, 30, 52, 0.86);
+      --glass-border: rgba(148, 197, 232, 0.16);
+      --glass-border-teal: rgba(45, 212, 191, 0.30);
+      --text: #f1f7fc;
+      --text-soft: #b8cde0;
+      --muted: #84a0ba;
+      --teal: #14b8a6;
+      --teal-bright: #2dd4bf;
       --coral: #ff6b4a;
-      --border: #cfe7e3;
+      --coral-hover: #ff7e61;
+      --green-radar: #22c55e;
+      --old-price-blue: #7dd3fc;
+      --strike-coral: #ff5a5f;
+      --savings-red: #ff3b5c;
+      --shadow-card: 0 22px 54px rgba(2, 8, 18, 0.48);
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     body {
       margin: 0;
-      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-      background: linear-gradient(155deg, #d7f5ef 0%, #f1faf8 48%, #fff8ec 100%);
+      font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       color: var(--text);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(20, 184, 166, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 85% 22%, rgba(255, 107, 74, 0.10) 0%, transparent 38%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 46%, var(--bg-light) 100%);
+      background-attachment: fixed;
       min-height: 100vh;
+      overflow-x: hidden;
+      max-width: 100%;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 920px; margin: 0 auto; padding: 28px 18px 60px; }
-    header {
-      display: flex; flex-wrap: wrap; gap: 14px;
-      align-items: center; justify-content: space-between;
-      margin-bottom: 28px;
+
+    /* Subtle animated concentric radar rings background */
+    .radar-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; color: var(--primary); text-decoration: none; }
-    .brand-logo { height: 40px; width: 40px; border-radius: 10px; object-fit: cover; display: none; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0, 137, 123, 0.16); }
-    .brand-monogram {
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      width: 40px; height: 40px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary) 0%, #00695c 100%);
-      color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0.03em;
+
+    .radar-rings {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      width: 1120px;
+      height: 1120px;
+      transform: translate(-50%, -50%);
+      opacity: 0.45;
     }
-    .langs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .radar-ring {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      border-radius: 50%;
+      border: 1px solid rgba(45, 212, 191, 0.11);
+    }
+
+    .radar-ring--1 { width: 280px; height: 280px; }
+    .radar-ring--2 { width: 520px; height: 520px; border-color: rgba(45, 212, 191, 0.09); }
+    .radar-ring--3 { width: 780px; height: 780px; border-color: rgba(45, 212, 191, 0.07); }
+    .radar-ring--4 { width: 1080px; height: 1080px; border-color: rgba(45, 212, 191, 0.05); }
+
+    .radar-pulse-wave {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(45, 212, 191, 0.24);
+      animation: radarExpand 7s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+    }
+
+    .radar-pulse-wave--delay {
+      animation-delay: 3.5s;
+    }
+
+    @keyframes radarExpand {
+      0% {
+        transform: scale(0.75);
+        opacity: 0.55;
+      }
+      100% {
+        transform: scale(3.85);
+        opacity: 0;
+      }
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px 52px;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .brand-icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      box-shadow: 0 0 22px rgba(45, 212, 191, 0.30), 0 8px 18px rgba(0, 0, 0, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .brand-fallback {
+      display: none;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--teal-bright);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--teal-bright);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(11, 27, 47, 0.78);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      flex-wrap: wrap;
+    }
+
     .lang-btn {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 6px 12px; border-radius: 999px; font-weight: 700; cursor: pointer;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
-    .lang-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 22px; padding: 26px; margin-bottom: 20px;
-      box-shadow: 0 12px 30px rgba(0, 77, 64, 0.06);
+
+    .lang-short {
+      display: none;
     }
-    h1 { margin: 0 0 10px; font-size: 32px; line-height: 1.2; }
-    h2 { margin-top: 0; color: var(--primary); }
-    p { line-height: 1.65; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
-    @media (max-width: 640px) {
-      .grid { grid-template-columns: 1fr; }
+
+    .lang-btn:hover {
+      color: #ffffff;
+      background: rgba(45, 212, 191, 0.10);
     }
-    .feature { background: #f8fdfc; border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
-    .feature strong { display: block; margin-bottom: 6px; color: var(--text); }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--teal) 0%, #0d9488 100%);
+      color: #04131c;
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
+    }
+
+    /* Centered Hero (tightened vertical spacing for desktop above-the-fold chart visibility) */
+    .hero {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      padding: 2px 4px 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(15, 34, 58, 0.78);
+      border: 1px solid var(--glass-border-teal);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--teal-bright);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(20, 184, 166, 0.16);
+      margin-bottom: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .hero-badge:hover {
+      transform: translateY(-1px);
+      border-color: var(--teal-bright);
+      box-shadow: 0 0 28px rgba(45, 212, 191, 0.28);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal-bright);
+      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.75);
+      animation: dotPulseTeal 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes dotPulseTeal {
+      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.75); }
+      70% { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+    }
+
+    .hero h1 {
+      margin: 0 auto 12px;
+      max-width: 780px;
+      font-size: clamp(1.72rem, 3.85vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      margin: 0 auto 18px;
+      max-width: 680px;
+      font-size: clamp(0.94rem, 1.7vw, 1.08rem);
+      line-height: 1.6;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 20px; border-radius: 14px;
-      font-weight: 700; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 77, 64, 0.10); }
-    .btn-primary { background: var(--coral); color: #fff; }
-    .btn-outline { border: 1px solid var(--primary); color: var(--primary); background: #fff; }
-    .channels-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0;
-    }
-    @media (max-width: 720px) {
-      .channels-grid { grid-template-columns: 1fr; }
-    }
-    .channel-btn {
-      display: flex; align-items: center; gap: 12px;
-      padding: 14px 16px; border-radius: 16px; text-decoration: none;
-      border: 1px solid var(--border); background: #f8fdfc; color: var(--text);
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .channel-btn:hover {
+
+    .btn:hover {
       transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: 0 8px 20px rgba(0, 137, 123, 0.10);
     }
-    .channel-icon {
-      flex-shrink: 0; width: 38px; height: 38px; border-radius: 12px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 16px; color: #fff;
+
+    .btn-coral {
+      background: linear-gradient(135deg, var(--coral) 0%, #f05232 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 146, 120, 0.38);
+      box-shadow: 0 12px 28px rgba(255, 107, 74, 0.32);
     }
-    .channel-icon--fb { background: #1877f2; }
-    .channel-icon--group { background: var(--primary); }
-    .channel-icon--tg { background: #229ed9; }
-    .channel-meta { display: flex; flex-direction: column; min-width: 0; }
-    .channel-meta strong { font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .channel-meta span { font-size: 12px; color: var(--muted); }
-    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
-    footer a { color: var(--primary); text-decoration: none; font-weight: 600; margin: 0 8px; }
+
+    .btn-coral:hover {
+      background: linear-gradient(135deg, var(--coral-hover) 0%, var(--coral) 100%);
+      box-shadow: 0 16px 34px rgba(255, 107, 74, 0.42);
+    }
+
+    .btn-outline {
+      background: rgba(15, 34, 58, 0.72);
+      color: var(--text);
+      border: 1px solid var(--glass-border-teal);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn-outline:hover {
+      background: rgba(20, 184, 166, 0.14);
+      border-color: var(--teal-bright);
+      box-shadow: 0 10px 24px rgba(20, 184, 166, 0.18);
+    }
+
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Glass Card Base */
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Centered Animated Chart Section */
+    .radar-chart-section {
+      max-width: 880px;
+      margin: 0 auto 22px;
+    }
+
+    .chart-card {
+      padding: 18px 20px 16px;
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(45, 212, 191, 0.22);
+    }
+
+    .chart-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 18%, rgba(45, 212, 191, 0.10), transparent 52%);
+      pointer-events: none;
+    }
+
+    .chart-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .chart-heading-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-bright);
+      letter-spacing: 0.02em;
+    }
+
+    .chart-sample-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(148, 197, 232, 0.09);
+      border: 1px solid rgba(148, 197, 232, 0.18);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .chart-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(6, 19, 34, 0.62);
+      border: 1px solid rgba(148, 197, 232, 0.14);
+      padding: 4px;
+      border-radius: 14px;
+    }
+
+    .chart-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chart-tab:hover {
+      color: #ffffff;
+      background: rgba(45, 212, 191, 0.08);
+    }
+
+    .chart-tab.active {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.28) 0%, rgba(45, 212, 191, 0.18) 100%);
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.45);
+    }
+
+    .chart-stage {
+      position: relative;
+      z-index: 2;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(7, 20, 36, 0.80) 0%, rgba(9, 26, 46, 0.64) 100%);
+      border: 1px solid rgba(148, 197, 232, 0.12);
+      padding: 26px 12px 10px;
+    }
+
+    .price-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .svg-grid-line {
+      stroke: rgba(148, 197, 232, 0.10);
+      stroke-width: 1;
+      stroke-dasharray: 4 5;
+    }
+
+    .svg-axis-label {
+      fill: #89a5c0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .svg-axis-now {
+      fill: #2dd4bf;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .svg-vertex-dot {
+      transition: opacity 0.22s ease;
+    }
+
+    .svg-price-label {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      transition: opacity 0.24s ease;
+    }
+
+    .svg-price-label--peak {
+      fill: #cbd5e1;
+    }
+
+    .svg-price-label--trough {
+      fill: #7dd3fc;
+    }
+
+    .svg-price-label--final {
+      fill: #2dd4bf;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .chart-drop-guide {
+      stroke: rgba(45, 212, 191, 0.36);
+      stroke-width: 1.25;
+      stroke-dasharray: 4 4;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .chart-drop-guide.visible {
+      opacity: 1;
+    }
+
+    /* Floating glass card over upper-right air corridor on desktop */
+    .floating-drop-card {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      width: 266px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(11, 29, 51, 0.88);
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 32px rgba(2, 10, 22, 0.56), 0 0 22px rgba(20, 184, 166, 0.16);
+      animation: floatY 4.6s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .floating-card-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #86efac;
+      margin-bottom: 5px;
+    }
+
+    .radar-green-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green-radar);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.8);
+      animation: greenRadarBlink 1.5s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes greenRadarBlink {
+      0% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.8);
+      }
+      55% {
+        opacity: 0.45;
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+      }
+      100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+      }
+    }
+
+    .floating-card-dest {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .floating-card-meal {
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .floating-card-price-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 197, 232, 0.14);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .floating-card-old {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--old-price-blue);
+      text-decoration: line-through;
+      text-decoration-color: var(--strike-coral);
+      text-decoration-thickness: 2px;
+    }
+
+    .floating-card-new {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--teal-bright);
+      letter-spacing: -0.01em;
+    }
+
+    .floating-savings-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 59, 92, 0.10);
+      border: 1px solid rgba(255, 59, 92, 0.34);
+    }
+
+    .floating-savings-main {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--savings-red);
+      letter-spacing: -0.01em;
+      animation: pulseSavingsRed 2.1s ease-in-out infinite;
+    }
+
+    .floating-savings-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #fecdd3;
+      line-height: 1.3;
+    }
+
+    @keyframes pulseSavingsRed {
+      0%, 100% {
+        text-shadow: 0 0 8px rgba(255, 59, 92, 0.35);
+        transform: scale(1);
+      }
+      50% {
+        text-shadow: 0 0 18px rgba(255, 59, 92, 0.85), 0 0 28px rgba(255, 59, 92, 0.40);
+        transform: scale(1.015);
+      }
+    }
+
+    /* Thin receipt strip directly under chart inside the same card */
+    .receipt-strip {
+      position: relative;
+      z-index: 2;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(6, 19, 34, 0.65);
+      border: 1px dashed rgba(45, 212, 191, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+
+    .receipt-check {
+      color: var(--teal-bright);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* 14+ Tour Operators Trust Strip */
+    .operators-strip {
+      max-width: 880px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .operators-caption {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .operators-chips {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .operator-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(15, 34, 58, 0.66);
+      border: 1px solid rgba(148, 197, 232, 0.16);
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .operator-chip--more {
+      border-color: rgba(45, 212, 191, 0.34);
+      color: var(--teal-bright);
+      background: rgba(20, 184, 166, 0.10);
+    }
+
+    /* Section Headings */
+    .section-block {
+      margin-bottom: 34px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 22px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.38rem, 2.8vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .section-header p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-soft);
+    }
+
+    /* 3 Steps Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .step-card {
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(45, 212, 191, 0.34);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-num-icon {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.22) 0%, rgba(14, 116, 144, 0.22) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.36);
+      color: var(--teal-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-badge-num {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(255, 107, 74, 0.45);
+    }
+
+    .step-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--text-soft);
+    }
+
+    /* Honest Model 0% Markup Block */
+    .honest-card {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-color: rgba(45, 212, 191, 0.28);
+      background: linear-gradient(135deg, rgba(15, 34, 58, 0.80) 0%, rgba(12, 42, 62, 0.72) 100%);
+    }
+
+    .honest-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.36);
+      color: var(--teal-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .honest-content {
+      min-width: 0;
+    }
+
+    .honest-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .honest-title-row h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .honest-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.36);
+      color: var(--teal-bright);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .honest-content p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--text-soft);
+    }
+
+    /* 6 Social Channels Section */
+    .channels-card {
+      padding: 28px 24px;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      text-decoration: none;
+      background: rgba(8, 22, 40, 0.72);
+      border: 1px solid rgba(148, 197, 232, 0.15);
+      color: var(--text);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      min-width: 0;
+    }
+
+    .channel-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal-bright);
+      background: rgba(16, 40, 68, 0.85);
+      box-shadow: 0 12px 26px rgba(4, 14, 28, 0.45);
+    }
+
+    .channel-svg-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    .ch-fb { background: linear-gradient(135deg, #1877f2 0%, #0d5bd9 100%); }
+    .ch-group { background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); }
+    .ch-tg { background: linear-gradient(135deg, #29a9eb 0%, #1682c4 100%); }
+    .ch-ig { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%); }
+    .ch-tt { background: linear-gradient(135deg, #111827 0%, #1f2937 100%); border: 1px solid rgba(45, 212, 191, 0.35); }
+    .ch-yt { background: linear-gradient(135deg, #ef4444 0%, #c81e1e 100%); }
+
+    .channel-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1 1 auto;
+      gap: 2px;
+    }
+
+    .channel-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .channel-meta strong {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .channel-lang-pill {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(148, 197, 232, 0.10);
+      border: 1px solid rgba(148, 197, 232, 0.22);
+      color: var(--text-soft);
+      line-height: 1.2;
+    }
+
+    .channel-lang-pill--ua {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+    }
+
+    .channel-meta span.channel-desc {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-soft);
+      line-height: 1.35;
+    }
+
+    /* FAQ Accordion Section */
+    .faq-section {
+      margin-bottom: 34px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 30px rgba(2, 8, 18, 0.32);
+      transition: border-color 0.2s ease, background 0.2s ease;
+      overflow: hidden;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(45, 212, 191, 0.36);
+    }
+
+    .faq-item[open] {
+      border-color: rgba(45, 212, 191, 0.44);
+      background: rgba(15, 36, 62, 0.82);
+    }
+
+    .faq-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 44px;
+      padding: 15px 20px;
+      cursor: pointer;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #ffffff;
+      user-select: none;
+    }
+
+    .faq-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.26);
+      color: var(--teal-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      background: rgba(20, 184, 166, 0.22);
+    }
+
+    .faq-answer {
+      padding: 0 20px 18px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-soft);
+      border-top: 1px solid rgba(148, 197, 232, 0.10);
+      padding-top: 12px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(148, 197, 232, 0.14);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .footer-play-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 34, 58, 0.72);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      color: var(--teal-bright);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 10px 0 12px;
+    }
+
+    .footer-links a {
+      color: var(--teal-bright);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-support {
+      margin: 8px 0;
+      color: var(--text-soft);
+    }
+
+    .footer-support a {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(45, 212, 191, 0.45);
+    }
+
+    .footer-disclaimer {
+      max-width: 720px;
+      margin: 10px auto 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-copy {
+      margin-top: 8px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    /* Responsive Breakpoints (360px mobile to desktop) */
+    @media (max-width: 1024px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .steps-grid .step-card:last-child {
+        grid-column: 1 / -1;
+      }
+      .channels-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .chart-stage {
+        padding-top: 96px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .page-shell {
+        padding: 14px 12px 44px;
+      }
+      .site-header {
+        margin-bottom: 18px;
+        gap: 10px;
+      }
+      .lang-full {
+        display: none;
+      }
+      .lang-short {
+        display: inline;
+      }
+      .lang-switcher {
+        width: auto;
+        padding: 3px;
+        gap: 2px;
+      }
+      .lang-btn {
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 12px;
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid .step-card:last-child {
+        grid-column: auto;
+      }
+      .chart-card {
+        padding: 14px 12px 14px;
+      }
+      .chart-tabs {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .chart-tab {
+        padding: 8px 6px;
+        font-size: 12px;
+        text-align: center;
+      }
+      .chart-stage {
+        padding: 10px 8px 8px;
+      }
+      /* On mobile (< 640px), place Price Drop card neatly above the chart with zero overlap */
+      .floating-drop-card {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        max-width: none;
+        margin-bottom: 12px;
+        animation: none;
+      }
+      .svg-axis-odd {
+        display: none;
+      }
+      .svg-axis-label,
+      .svg-axis-now {
+        font-size: 22px;
+      }
+      .svg-price-label {
+        font-size: 24px;
+        paint-order: stroke;
+        stroke: #071424;
+        stroke-width: 6px;
+        stroke-linejoin: round;
+      }
+      .svg-price-label--final {
+        font-size: 26px;
+      }
+      .svg-price-label--mid {
+        display: none;
+      }
+      .honest-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 16px;
+        gap: 12px;
+      }
+      .channels-card {
+        padding: 20px 14px;
+      }
+      .channels-grid {
+        grid-template-columns: 1fr;
+      }
+      .faq-summary {
+        padding: 14px 16px;
+        font-size: 14.5px;
+      }
+      .faq-answer {
+        padding: 10px 16px 16px;
+        font-size: 13.5px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-actions .btn {
+        width: 100%;
+        min-height: 48px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .radar-pulse-wave,
+      .pulse-dot,
+      .radar-green-dot,
+      .floating-drop-card,
+      .floating-savings-main {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <div class="radar-bg" aria-hidden="true">
+    <div class="radar-rings">
+      <div class="radar-ring radar-ring--1"></div>
+      <div class="radar-ring radar-ring--2"></div>
+      <div class="radar-ring radar-ring--3"></div>
+      <div class="radar-ring radar-ring--4"></div>
+      <div class="radar-pulse-wave"></div>
+      <div class="radar-pulse-wave radar-pulse-wave--delay"></div>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-header">
       <a class="brand" href="index.html">
-        <img id="brand-logo" class="brand-logo" src="assets/logo_light.png" alt="TourDrop" />
-        <span id="brand-fallback" class="brand-monogram" aria-hidden="true">TD</span>
-        <span>TourDrop</span>
+        <span class="brand-icon-wrap">
+          <img id="brand-logo" class="brand-logo" src="assets/app_icon.png" alt="TourDrop" width="46" height="46" />
+          <span id="brand-fallback" class="brand-fallback" aria-hidden="true">TD</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">TourDrop</span>
+          <span class="brand-sub">UrlopRadar</span>
+        </span>
       </a>
-      <div class="langs">
-        <button class="lang-btn" data-lang="pl" onclick="setLang('pl')">Polski</button>
-        <button class="lang-btn" data-lang="uk" onclick="setLang('uk')">Українська</button>
-        <button class="lang-btn" data-lang="de" onclick="setLang('de')">Deutsch</button>
-        <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
-      </div>
+
+      <nav class="lang-switcher" aria-label="Language selector">
+        <button type="button" class="lang-btn" data-lang="pl" onclick="setLang('pl')"><span class="lang-full">Polski</span><span class="lang-short">PL</span></button>
+        <button type="button" class="lang-btn" data-lang="uk" onclick="setLang('uk')"><span class="lang-full">Українська</span><span class="lang-short">UK</span></button>
+        <button type="button" class="lang-btn" data-lang="de" onclick="setLang('de')"><span class="lang-full">Deutsch</span><span class="lang-short">DE</span></button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')"><span class="lang-full">English</span><span class="lang-short">EN</span></button>
+      </nav>
     </header>
 
-    <section class="card">
-      <h1 id="hero-title"></h1>
-      <p id="hero-sub"></p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#download" id="cta-play"></a>
-        <a class="btn btn-outline" href="privacy.html" id="cta-privacy"></a>
-        <a class="btn btn-outline" href="terms.html" id="cta-terms"></a>
-      </div>
-      <div class="grid" id="features-grid"></div>
-    </section>
+    <main>
+      <!-- Centered Hero -->
+      <section class="hero">
+        <a class="hero-badge" href="#channels">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="hero-badge-text"></span>
+        </a>
+        <h1 id="hero-title"></h1>
+        <p class="hero-sub" id="hero-sub"></p>
+        <div class="hero-actions">
+          <a class="btn btn-coral" href="#channels" id="cta-channels"></a>
+          <a class="btn btn-outline" id="cta-dynamic" href="https://t.me/TourDropUA" target="_blank" rel="noopener noreferrer">
+            <span id="cta-dynamic-icon" aria-hidden="true"></span>
+            <span id="cta-dynamic-label"></span>
+          </a>
+        </div>
+      </section>
 
-    <section class="card" id="download">
-      <h2 id="channels-title"></h2>
-      <p id="channels-body"></p>
-      <div class="channels-grid">
-        <a class="channel-btn" id="link-fb-page" href="https://www.facebook.com/profile.php?id=61597450545067" target="_blank" rel="noopener noreferrer">
-          <span class="channel-icon channel-icon--fb" aria-hidden="true">f</span>
-          <span class="channel-meta">
-            <strong>UrlopRadar by TourDrop</strong>
-            <span id="label-fb-page">Facebook Page</span>
-          </span>
-        </a>
-        <a class="channel-btn" id="link-fb-group" href="https://www.facebook.com/groups/1513387174042665/" target="_blank" rel="noopener noreferrer">
-          <span class="channel-icon channel-icon--group" aria-hidden="true">G</span>
-          <span class="channel-meta">
-            <strong id="title-fb-group">UrlopRadar — Grupa</strong>
-            <span id="label-fb-group">Facebook Group</span>
-          </span>
-        </a>
-        <a class="channel-btn" id="link-tg-channel" href="https://t.me/TourDropUA" target="_blank" rel="noopener noreferrer">
-          <span class="channel-icon channel-icon--tg" aria-hidden="true">✈</span>
-          <span class="channel-meta">
-            <strong>@TourDropUA</strong>
-            <span id="label-tg-channel">Telegram Channel</span>
-          </span>
-        </a>
-      </div>
-      <p><strong>Support:</strong> <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a></p>
-    </section>
+      <!-- Centered Animated Price Drop Chart -->
+      <section class="radar-chart-section" aria-label="Price Radar Chart">
+        <div class="glass-card chart-card">
+          <div class="chart-top">
+            <div class="chart-heading-group">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 12l6-6"></path>
+              </svg>
+              <span id="chart-heading"></span>
+              <span class="chart-sample-tag" id="chart-sample-tag"></span>
+            </div>
+            <div class="chart-tabs" role="tablist" aria-label="Destinations">
+              <button type="button" class="chart-tab active" data-dest="egypt" role="tab" aria-selected="true" onclick="selectDestination('egypt')" id="tab-egypt"></button>
+              <button type="button" class="chart-tab" data-dest="turkey" role="tab" aria-selected="false" onclick="selectDestination('turkey')" id="tab-turkey"></button>
+              <button type="button" class="chart-tab" data-dest="greece" role="tab" aria-selected="false" onclick="selectDestination('greece')" id="tab-greece"></button>
+            </div>
+          </div>
 
-    <footer>
-      <div id="disclaimer"></div>
-      <div style="margin-top:10px;">
-        <a href="privacy.html" id="foot-privacy">Privacy Policy</a> ·
-        <a href="terms.html" id="foot-terms">Terms of Service</a>
+          <div class="chart-stage">
+            <!-- Floating Glass Card (over upper-right air corridor on desktop, neatly above chart on <640px) -->
+            <div class="floating-drop-card" aria-live="polite">
+              <div class="floating-card-status">
+                <span class="radar-green-dot" aria-hidden="true"></span>
+                <span id="floating-status-text"></span>
+              </div>
+              <div class="floating-card-dest" id="floating-dest"></div>
+              <div class="floating-card-meal" id="floating-meal"></div>
+              <div class="floating-card-price-row">
+                <span class="floating-card-old" id="floating-old-price"></span>
+                <span class="floating-card-new" id="floating-new-price"></span>
+              </div>
+              <div class="floating-savings-box">
+                <div class="floating-savings-main" id="floating-savings-main"></div>
+                <div class="floating-savings-sub" id="floating-savings-sub"></div>
+              </div>
+            </div>
+
+            <svg class="price-svg" viewBox="0 0 760 302" role="img" aria-labelledby="chart-heading">
+              <defs>
+                <linearGradient id="radarLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="55%" stop-color="#14b8a6" />
+                  <stop offset="100%" stop-color="#2dd4bf" />
+                </linearGradient>
+                <linearGradient id="radarAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.28" />
+                  <stop offset="85%" stop-color="#14b8a6" stop-opacity="0.03" />
+                  <stop offset="100%" stop-color="#14b8a6" stop-opacity="0" />
+                </linearGradient>
+                <filter id="dotGlow" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Horizontal guide grid -->
+              <line class="svg-grid-line" x1="38" y1="98" x2="724" y2="98" />
+              <line class="svg-grid-line" x1="38" y1="138" x2="724" y2="138" />
+              <line class="svg-grid-line" x1="38" y1="178" x2="724" y2="178" />
+              <line class="svg-grid-line" x1="38" y1="218" x2="724" y2="218" />
+
+              <!-- Area under sharp polyline -->
+              <path id="chart-area-path" fill="url(#radarAreaGrad)" opacity="0"></path>
+
+              <!-- Drop vertical reference line at end -->
+              <line id="chart-drop-guide" class="chart-drop-guide" x1="714" y1="98" x2="714" y2="218" />
+
+              <!-- Sharp miter-joined polyline -->
+              <path id="chart-line-path" fill="none" stroke="url(#radarLineGrad)" stroke-width="3" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"></path>
+
+              <!-- Vertex dots and key price labels populated dynamically -->
+              <g id="chart-points-layer"></g>
+
+              <!-- Moving luminous radar dot -->
+              <g id="chart-radar-marker" filter="url(#dotGlow)">
+                <circle id="chart-dot-halo" cx="46" cy="130" r="12" fill="rgba(45, 212, 191, 0.28)"></circle>
+                <circle id="chart-dot-core" cx="46" cy="130" r="5.5" fill="#2dd4bf" stroke="#ffffff" stroke-width="2"></circle>
+              </g>
+
+              <!-- 11 X-axis labels every 3 days -->
+              <g id="chart-xaxis-layer"></g>
+            </svg>
+          </div>
+
+          <div class="receipt-strip">
+            <span class="receipt-check" aria-hidden="true">✓</span>
+            <span id="receipt-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14+ Tour Operators Trust Strip -->
+      <section class="operators-strip" aria-label="Tour operators">
+        <p class="operators-caption" id="operators-caption"></p>
+        <div class="operators-chips">
+          <span class="operator-chip">TUI</span>
+          <span class="operator-chip">Itaka</span>
+          <span class="operator-chip">Coral Travel</span>
+          <span class="operator-chip">Rainbow</span>
+          <span class="operator-chip">Exim Tours</span>
+          <span class="operator-chip">Anex</span>
+          <span class="operator-chip">Join UP!</span>
+          <span class="operator-chip operator-chip--more" id="operators-more-chip"></span>
+        </div>
+      </section>
+
+      <!-- How TourDrop Works in 3 Steps -->
+      <section class="section-block" aria-labelledby="steps-title">
+        <div class="section-header">
+          <h2 id="steps-title"></h2>
+          <p id="steps-sub"></p>
+        </div>
+        <div class="steps-grid" id="steps-grid"></div>
+      </section>
+
+      <!-- Honest Model • 0% Markup -->
+      <section class="section-block" aria-labelledby="honest-title">
+        <div class="glass-card honest-card">
+          <div class="honest-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="honest-content">
+            <div class="honest-title-row">
+              <h3 id="honest-title"></h3>
+              <span class="honest-pill" id="honest-pill"></span>
+            </div>
+            <p id="honest-body"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- All 6 Social Channels -->
+      <section class="section-block" id="channels" aria-labelledby="channels-title">
+        <div class="glass-card channels-card">
+          <div class="section-header" style="margin-bottom: 0;">
+            <h2 id="channels-title"></h2>
+            <p id="channels-sub"></p>
+          </div>
+
+          <div class="channels-grid">
+            <!-- 1. Facebook Page -->
+            <a class="channel-item" href="https://www.facebook.com/profile.php?id=61597450545067" target="_blank" rel="noopener noreferrer">
+              <span class="channel-svg-box ch-fb" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1z"/>
+                </svg>
+              </span>
+              <span class="channel-meta">
+                <span class="channel-title-row">
+                  <strong id="ch-fbpage-title">UrlopRadar by TourDrop</strong>
+                  <span class="channel-lang-pill">PL</span>
+                </span>
+                <span class="channel-desc" id="ch-fbpage-sub"></span>
+              </span>
+            </a>
+
+            <!-- 2. Facebook Group -->
+            <a class="channel-item" href="https://www.facebook.com/groups/1513387174042665/" target="_blank" rel="noopener noreferrer">
+              <span class="channel-svg-box ch-group" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+              <span class="channel-meta">
+                <span class="channel-title-row">
+                  <strong id="ch-fbgroup-title"></strong>
+                  <span class="channel-lang-pill">PL</span>
+                </span>
+                <span class="channel-desc" id="ch-fbgroup-sub"></span>
+              </span>
+            </a>
+
+            <!-- 3. Telegram -->
+            <a class="channel-item" href="https://t.me/TourDropUA" target="_blank" rel="noopener noreferrer">
+              <span class="channel-svg-box ch-tg" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21.4 4.3L2.9 11.4c-1.3.5-1.3 1.3-.2 1.6l4.7 1.5 11-6.9c.5-.3 1-.1.6.2l-8.9 8-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.3-1.6z"/>
+                </svg>
+              </span>
+              <span class="channel-meta">
+                <span class="channel-title-row">
+                  <strong>Telegram @TourDropUA</strong>
+                  <span class="channel-lang-pill channel-lang-pill--ua">UA</span>
+                </span>
+                <span class="channel-desc" id="ch-tg-sub"></span>
+              </span>
+            </a>
+
+            <!-- 4. Instagram -->
+            <a class="channel-item" href="https://www.instagram.com/tourdrop.radar" target="_blank" rel="noopener noreferrer">
+              <span class="channel-svg-box ch-ig" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </span>
+              <span class="channel-meta">
+                <span class="channel-title-row">
+                  <strong>Instagram @tourdrop.radar</strong>
+                  <span class="channel-lang-pill">PL</span>
+                </span>
+                <span class="channel-desc" id="ch-ig-sub"></span>
+              </span>
+            </a>
+
+            <!-- 5. TikTok -->
+            <a class="channel-item" href="https://www.tiktok.com/@tourdrop.radar" target="_blank" rel="noopener noreferrer">
+              <span class="channel-svg-box ch-tt" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16.6 5.8A4.9 4.9 0 0 1 15.2 2h-3.1v13.3a2.8 2.8 0 1 1-2-2.7V9.4a6 6 0 1 0 5.1 5.9V8.7a8 8 0 0 0 4.6 1.5V7.1a4.9 4.9 0 0 1-3.2-1.3z"/>
+                </svg>
+              </span>
+              <span class="channel-meta">
+                <span class="channel-title-row">
+                  <strong>TikTok @tourdrop.radar</strong>
+                  <span class="channel-lang-pill">PL</span>
+                </span>
+                <span class="channel-desc" id="ch-tt-sub"></span>
+              </span>
+            </a>
+
+            <!-- 6. YouTube -->
+            <a class="channel-item" href="https://www.youtube.com/@TourDropPL" target="_blank" rel="noopener noreferrer">
+              <span class="channel-svg-box ch-yt" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/>
+                </svg>
+              </span>
+              <span class="channel-meta">
+                <span class="channel-title-row">
+                  <strong>YouTube @TourDropPL</strong>
+                  <span class="channel-lang-pill">PL</span>
+                </span>
+                <span class="channel-desc" id="ch-yt-sub"></span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq" aria-labelledby="faq-title">
+        <div class="section-header">
+          <h2 id="faq-title"></h2>
+          <p id="faq-sub"></p>
+        </div>
+        <div class="faq-list" id="faq-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-play-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="footer-play-text"></span>
       </div>
-      <div style="margin-top:8px;">© 2026 ZloyFenix Apps · TourDrop</div>
+
+      <div class="footer-links">
+        <a href="privacy.html" id="foot-privacy"></a>
+        <span aria-hidden="true">·</span>
+        <a href="terms.html" id="foot-terms"></a>
+      </div>
+
+      <div class="footer-support">
+        <span id="foot-support-label"></span>:
+        <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a>
+      </div>
+
+      <p class="footer-disclaimer" id="foot-disclaimer"></p>
+      <div class="footer-copy">© 2026 TourDrop • UrlopRadar</div>
     </footer>
   </div>
 
   <script>
-    // === Configurable Marketing Channel URLs ===
-    // Update these links before publishing or submitting for TravelLead.pl review.
-    const CHANNEL_URLS = {
-      facebookPage: "https://www.facebook.com/profile.php?id=61597450545067",
-      facebookGroup: "https://www.facebook.com/groups/1513387174042665/",
-      telegramChannel: "https://t.me/TourDropUA"
-    };
-
-    // === Header Logo Loader (assets/logo_light.png -> assets/app_icon.png -> text fallback) ===
+    // Logo loader with safe monogram fallback if assets/app_icon.png is unavailable
     (function initBrandLogo() {
       const img = document.getElementById('brand-logo');
       const fallback = document.getElementById('brand-fallback');
       if (!img) return;
-      let triedAppIcon = false;
-      function showLogo() {
-        img.style.display = 'block';
-        if (fallback) fallback.style.display = 'none';
+      function showFallback() {
+        img.style.display = 'none';
+        if (fallback) fallback.style.display = 'inline-flex';
       }
-      function handleLogoError() {
-        if (!triedAppIcon) {
-          triedAppIcon = true;
-          img.src = 'assets/app_icon.png';
-        } else {
-          img.style.display = 'none';
-          if (fallback) fallback.style.display = 'inline-flex';
-        }
-      }
-      img.addEventListener('load', showLogo);
-      img.addEventListener('error', handleLogoError);
-      if (img.complete) {
-        if (img.naturalWidth > 0) showLogo();
-        else handleLogoError();
+      img.addEventListener('error', showFallback);
+      if (img.complete && img.naturalWidth === 0) {
+        showFallback();
       }
     })();
 
-    document.getElementById('link-fb-page').href = CHANNEL_URLS.facebookPage;
-    document.getElementById('link-fb-group').href = CHANNEL_URLS.facebookGroup;
-    document.getElementById('link-tg-channel').href = CHANNEL_URLS.telegramChannel;
+    const ANIM_DURATION_MS = 5200;
+    const HOLD_DURATION_MS = 7500;
+    const DAY_OFFSETS = [-30, -27, -24, -21, -18, -15, -12, -9, -6, -3, 0];
 
-    const I18N = {
-      pl: {
-        heroTitle: "TourDrop — UrlopRadar i wyszukiwarka okazji wakacyjnych",
-        heroSub: "Porównuj na żywo oferty 14+ biur podróży (Wakacje.pl, TUI, Itaka i inne) z wylotem z 13 lotnisk w Polsce. Włącz UrlopRadar i łap spadki cen przed innymi — 0% prowizji.",
-        ctaPlay: "Google Play (wkrótce)",
-        ctaPrivacy: "Polityka prywatności",
-        ctaTerms: "Regulamin",
-        features: [
-          ["🔍 22 kraje i 14+ biur podróży", "Pełne drzewko krajów i kurortów, wszystkie 13 lotnisk w Polsce oraz porównanie 14+ biur podróży w Polsce (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! i inne)."],
-          ["📡 UrlopRadar", "Automatyczny monitoring cen i alerty spadków przez powiadomienia, e-mail lub Telegram (PRO)."],
-          ["✓ Aktualna cena touroperatora", "Sprawdzamy końcową cenę organizatora przed otwarciem rezerwacji (z uwzględnieniem TFG/TFP) — zawsze 0% prowizji."],
-          ["🌤️ Pogoda i historia 30 dni", "Prognoza powietrza i wody oraz wykres trendu ceny z ostatnich 30 dni."]
-        ],
-        channelsTitle: "Aplikacja i kanały",
-        channelsBody: "Wersja beta na Androida jest dostępna w testach zamkniętych przed premierą w Google Play. Regularne sprawdzone okazje publikujemy również na naszych kanałach społecznościowych. Pytania i zgłoszenia RODO:",
-        fbPageLabel: "Strona na Facebooku",
-        fbGroupTitle: "UrlopRadar — Grupa",
-        fbGroupLabel: "Grupa na Facebooku",
-        tgChannelLabel: "Kanał Telegram (UKR/PL)",
-        disclaimer: "TourDrop jest niezależnym serwisem monitoringu cen wycieczek i nie jest oficjalną aplikacją Wakacje.pl, TUI, Itaka ani Coral Travel.",
-        footPrivacy: "Polityka prywatności",
-        footTerms: "Regulamin"
+    // Key indices to place price labels cleanly while keeping upper-right air corridor open
+    // idx 0 (start -30), 1 (main peak), 6 (mid local min), 10 (Now) remain visible on mobile; others get --mid
+    const LABEL_CONFIG = {
+      0: { pos: 'below', anchor: 'start', cls: 'svg-price-label--peak', keepMobile: true },
+      1: { pos: 'above', anchor: 'middle', cls: 'svg-price-label--peak', keepMobile: true },
+      2: { pos: 'below', anchor: 'middle', cls: 'svg-price-label--trough', keepMobile: false },
+      3: { pos: 'above', anchor: 'middle', cls: 'svg-price-label--peak', keepMobile: false },
+      4: { pos: 'below', anchor: 'middle', cls: 'svg-price-label--trough', keepMobile: false },
+      5: { pos: 'above', anchor: 'middle', cls: 'svg-price-label--peak', keepMobile: false },
+      6: { pos: 'below', anchor: 'middle', cls: 'svg-price-label--trough', keepMobile: true },
+      8: { pos: 'below', anchor: 'middle', cls: 'svg-price-label--trough', keepMobile: false },
+      10: { pos: 'below', anchor: 'end', cls: 'svg-price-label--final', keepMobile: true }
+    };
+
+    const DEST_DATA = {
+      egypt: {
+        oldPrice: "2 409",
+        newPrice: "1 929",
+        dropAbs: "-480 PLN",
+        dropPct: "-20%",
+        pairAbs: "-960 PLN",
+        points: [2409, 2530, 2360, 2480, 2290, 2410, 2190, 2310, 2080, 2160, 1929]
       },
-      uk: {
-        heroTitle: "TourDrop — живий пошук турів та Радар падіння цін",
-        heroSub: "Порівнюйте тури від 14+ туроператорів Польщі (Wakacje.pl, TUI, Itaka та ін.) з вильотом із 13 аеропортів. Створюйте Радари цін і ловіть знижки першими — 0% націнки.",
-        ctaPlay: "Google Play (незабаром)",
-        ctaPrivacy: "Політика конфіденційності",
-        ctaTerms: "Умови використання",
-        features: [
-          ["🔍 22 країни та 14+ туроператорів", "Зручний вибір країн і курортів, усі 13 аеропортів Польщі та порівняння 14+ туроператорів Польщі (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! та ін.)."],
-          ["📡 Цінові Радари", "Автоматичний моніторинг цін і сповіщення у додатку, на email або в Telegram (PRO)."],
-          ["✓ Актуальна ціна туроператора", "Перевіряємо актуальну ціну туроператора (включно з TFG/TFP) прямо перед бронюванням — 0% націнки."],
-          ["🌤️ Погода та графік 30 днів", "Прогноз температури повітря й моря та 30-денна історія зміни цін."]
-        ],
-        channelsTitle: "Застосунок і канали",
-        channelsBody: "Бета-версія для Android проходить фінальне тестування перед релізом у Google Play. Регулярні добірки турів із перевіреною ціною також публікуємо в наших каналах. Контакт підтримки та запитів RODO:",
-        fbPageLabel: "Сторінка у Facebook",
-        fbGroupTitle: "UrlopRadar — Спільнота",
-        fbGroupLabel: "Група у Facebook",
-        tgChannelLabel: "Telegram-канал",
-        disclaimer: "TourDrop — незалежний сервіс моніторингу цін і не є офіційним додатком Wakacje.pl, TUI, Itaka чи Coral Travel.",
-        footPrivacy: "Політика конфіденційності",
-        footTerms: "Умови використання"
+      turkey: {
+        oldPrice: "2 890",
+        newPrice: "2 290",
+        dropAbs: "-600 PLN",
+        dropPct: "-21%",
+        pairAbs: "-1 200 PLN",
+        points: [2890, 3040, 2820, 2970, 2740, 2860, 2610, 2730, 2490, 2580, 2290]
       },
-      de: {
-        heroTitle: "TourDrop: Urlaub Radar & Live-Reisesuche",
-        heroSub: "Vergleiche Live-Angebote von 14+ polnischen Reiseveranstaltern (Wakacje.pl, TUI, Itaka u. a.) ab allen 13 polnischen Flughäfen. Aktiviere UrlaubRadar für sofortige Preissturz-Alarme – 0% Aufschlag.",
-        ctaPlay: "Google Play (bald verfügbar)",
-        ctaPrivacy: "Datenschutzerklärung",
-        ctaTerms: "Nutzungsbedingungen",
-        features: [
-          ["🔍 22 Länder &amp; 14+ Veranstalter", "Hierarchische Auswahl von Ländern und Urlaubsregionen, 13 Abflughäfen &amp; Vergleich von 14+ polnischen Reiseveranstaltern (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! u. a.)."],
-          ["📡 UrlaubRadar", "Automatische Preisüberwachung mit Alarmen per App, E-Mail oder Telegram (PRO)."],
-          ["✓ Aktueller Veranstalterpreis", "Prüft den aktuellen Endpreis inklusive TFG/TFP direkt beim Reiseveranstalter — 0% Aufschlag."],
-          ["🌤️ Wetter & 30-Tage-Trend", "Luft- und Wassertemperaturen sowie 30-Tage-Preisverlauf pro Angebot."]
-        ],
-        channelsTitle: "App & Kanäle",
-        channelsBody: "Die Android-Beta befindet sich im Vorab-Test vor dem Google-Play-Launch. Regelmäßige geprüfte Urlaubsdeals teilen wir auch in unseren Kanälen. Support & DSGVO-Anfragen:",
-        fbPageLabel: "Facebook-Seite",
-        fbGroupTitle: "UrlopRadar — Gruppe",
-        fbGroupLabel: "Facebook-Gruppe",
-        tgChannelLabel: "Telegram-Kanal",
-        disclaimer: "TourDrop ist ein unabhängiger Preisüberwachungsdienst und keine offizielle App von Wakacje.pl, TUI, Itaka oder Coral Travel.",
-        footPrivacy: "Datenschutzerklärung",
-        footTerms: "Nutzungsbedingungen"
-      },
-      en: {
-        heroTitle: "TourDrop — Live Package Tour Search & Price Radar",
-        heroSub: "Compare live offers from 14+ Polish tour operators (Wakacje.pl, TUI, Itaka & more) departing from all 13 Polish airports. Set Price Radars to catch drops first with 0% markup.",
-        ctaPlay: "Google Play (coming soon)",
-        ctaPrivacy: "Privacy Policy",
-        ctaTerms: "Terms of Service",
-        features: [
-          ["🔍 22 countries &amp; 14+ operators", "Full Country → Region picker, all 13 Polish airports, and comparison of 14+ Polish tour operators (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! &amp; more)."],
-          ["📡 Price Radars", "Automated monitoring with instant alerts in-app, via email, or Telegram (PRO)."],
-          ["✓ Live operator pricing", "Verifies real-time operator pricing (incl. TFG/TFP) right before booking — always 0% markup."],
-          ["🌤️ Weather & 30-day history", "Air & sea temperature forecasts plus 30-day price trend charts."]
-        ],
-        channelsTitle: "App & Channels",
-        channelsBody: "Android beta is currently in pre-release testing ahead of Google Play launch. We also publish regular verified deals on our community channels. Support & GDPR/RODO inquiries:",
-        fbPageLabel: "Facebook Page",
-        fbGroupTitle: "UrlopRadar — Community",
-        fbGroupLabel: "Facebook Group",
-        tgChannelLabel: "Telegram Channel",
-        disclaimer: "TourDrop is an independent tour price monitoring service and is not affiliated with Wakacje.pl, TUI, Itaka, or Coral Travel.",
-        footPrivacy: "Privacy Policy",
-        footTerms: "Terms of Service"
+      greece: {
+        oldPrice: "2 650",
+        newPrice: "2 140",
+        dropAbs: "-510 PLN",
+        dropPct: "-19%",
+        pairAbs: "-1 020 PLN",
+        points: [2650, 2780, 2590, 2720, 2490, 2610, 2380, 2490, 2290, 2370, 2140]
       }
     };
 
+    const SECONDARY_ICONS = {
+      tg: '<svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.3L2.9 11.4c-1.3.5-1.3 1.3-.2 1.6l4.7 1.5 11-6.9c.5-.3 1-.1.6.2l-8.9 8-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.3-1.6z"/></svg>',
+      fb: '<svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1z"/></svg>',
+      tt: '<svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.9 4.9 0 0 1 15.2 2h-3.1v13.3a2.8 2.8 0 1 1-2-2.7V9.4a6 6 0 1 0 5.1 5.9V8.7a8 8 0 0 0 4.6 1.5V7.1a4.9 4.9 0 0 1-3.2-1.3z"/></svg>'
+    };
+
+    const STEP_ICONS = [
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>',
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 12l6-6"></path></svg>',
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>'
+    ];
+
+    const I18N = {
+      pl: {
+        pageTitle: "TourDrop — UrlopRadar • Nie przepłacaj za urlop",
+        heroBadge: "Aplikacja Android • wkrótce w Google Play",
+        heroTitle: "Nie przepłacaj za urlop — radar łowi spadki cen za Ciebie",
+        heroSub: "Porównujemy ponad 14 touroperatorów z Polski (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! i inne) z wylotem z 13 polskich lotnisk — aktualna cena bez prowizji.",
+        ctaChannels: "Przejdź do kanałów",
+        secondaryBtn: {
+          label: "Facebook UrlopRadar",
+          url: "https://www.facebook.com/profile.php?id=61597450545067",
+          icon: "fb"
+        },
+        chartHeading: "UrlopRadar • Historia ceny 30 dni",
+        chartSampleTag: "Przykładowa dynamika",
+        dropStatus: "Spadek ceny",
+        dayUnit: "d",
+        nowLabel: "Teraz",
+        perPerson: "os.",
+        savingsPerPersonSuffix: "za os.",
+        savingsCoupleLabel: "Oszczędność dla pary 2+0",
+        receiptOpLabel: "Cena touroperatora",
+        receiptMarkupLabel: "Prowizja TourDrop",
+        receiptDirectLabel: "rezerwacja bezpośrednio",
+        destinations: {
+          egypt: {
+            tab: "Egipt 4★",
+            countryStars: "Egipt 4★ • Hurghada",
+            meal: "All Inclusive"
+          },
+          turkey: {
+            tab: "Turcja 5★",
+            countryStars: "Turcja 5★ • Antalya",
+            meal: "Ultra All Inclusive"
+          },
+          greece: {
+            tab: "Grecja 4★",
+            countryStars: "Grecja 4★ • Kreta",
+            meal: "All Inclusive"
+          }
+        },
+        operatorsCaption: "Porównujemy ponad 14 touroperatorów z Polski",
+        operatorsMore: "+7 innych",
+        stepsTitle: "Jak działa TourDrop w 3 krokach",
+        stepsSub: "Od konfiguracji filtrów do bezpośredniej rezerwacji bez ukrytych kosztów.",
+        steps: [
+          {
+            title: "Ustaw filtry i «Ulubione»",
+            desc: "Wybierz spośród 13 lotnisk w Polsce, skład grupy (pary oraz rodziny z dziećmi 2+1 / 2+2), wyżywienie All Inclusive oraz dodaj wybrane kurorty i hotele do «Ulubionych», aby mieć do nich szybki dostęp."
+          },
+          {
+            title: "Włącz Radar Cenowy",
+            desc: "Określ swój docelowy budżet — radar automatycznie skanuje oferty ponad 14 touroperatorów, buduje 30-dniową historię cen i wychwytuje nawet krótkie nocne spadki."
+          },
+          {
+            title: "Odbierz alert i rezerwuj bezpośrednio",
+            desc: "Natychmiastowe powiadomienie w aplikacji, Telegramie lub na e-mail ze sprawdzoną ceną (z uwzględnieniem TFG/TFP), prognozą temperatury powietrza i morza oraz bezpośrednim linkiem do rezerwacji."
+          }
+        ],
+        honestTitle: "Uczciwy model",
+        honestPill: "0% prowizji",
+        honestBody: "TourDrop nie jest biurem podróży — nie doliczamy ani jednego złotego do ceny touroperatora (wraz z obowiązkowymi składkami TFG/TFP). Rezerwujesz bezpośrednio na oficjalnej stronie organizatora, a serwis pozostaje darmowy dzięki programom partnerskim.",
+        channelsTitle: "Nasze kanały i społeczności",
+        channelsSub: "Publikujemy najlepsze okazje 3 razy w tygodniu — we wtorek, piątek i niedzielę (+ pilne spadki cen).",
+        channels: {
+          fbPageSub: "Strona na Facebooku",
+          fbGroupTitle: "Grupa Facebook",
+          fbGroupSub: "Okazje z Polski i dyskusje",
+          tgSub: "Kanał po ukraińsku",
+          igSub: "Rolki i krótkie zestawienia",
+          ttSub: "Wideo ze spadkami cen",
+          ytSub: "Shorts i przeglądy kurortów"
+        },
+        faqTitle: "Częste pytania (FAQ)",
+        faqSub: "Najważniejsze informacje o działaniu radaru cen i rezerwacjach.",
+        faqItems: [
+          {
+            q: "Czy TourDrop jest naprawdę darmowy i dlaczego ma 0% prowizji?",
+            a: "Tak, korzystanie z kanałów i podstawowego wyszukiwania jest bezpłatne. Nie doliczamy żadnej marży do ceny touroperatora — serwis utrzymuje się dzięki programom partnerskim (prowizję płaci partner, a nie turysta)."
+          },
+          {
+            q: "Czy mogę zarezerwować wycieczkę bezpośrednio w TourDrop?",
+            a: "Nie, TourDrop jest niezależnym radarem cenowym, a nie biurem podróży. Po wyborze oferty przechodzisz bezpośrednio na oficjalną stronę touroperatora lub partnera, aby bezpiecznie dokończyć rezerwację."
+          },
+          {
+            q: "Jakie biura podróży i lotniska w Polsce są obsługiwane?",
+            a: "Porównujemy oferty ponad 14 touroperatorów z Polski (TUI, Itaka, Coral Travel, Rainbow, Exim Tours, Anex, Join UP! i innych) z wylotem ze wszystkich 13 polskich lotnisk (WAW, WMI, RDO, KTW, KRK, WRO, GDN, POZ, RZE, SZZ, LCJ, BZG, LUZ)."
+          },
+          {
+            q: "Czy cena uwzględnia rodziny z dziećmi (2+1, 2+2) oraz składki TFG/TFP?",
+            a: "Tak, obsługujemy elastyczny skład podróżnych od 1+0 do rodzin 2+1 / 2+2 z dokładnym wiekiem dzieci, pokazujemy pełną sprawdzoną cenę (wraz z obowiązkowymi składkami TFG/TFP) oraz wygodne przeliczenie na PLN / EUR / UAH według kursu NBP."
+          },
+          {
+            q: "Kiedy wyjdzie aplikacja na Androida i jak łapać okazje już teraz?",
+            a: "Aplikacja TourDrop na Androida znajduje się na końcowym etapie przygotowań do publikacji w Google Play. Już dziś możesz obserwować nasz Telegram lub kanały społecznościowe — najlepsze znaleziska publikujemy w każdy wtorek, piątek i niedzielę (+ pilne alerty przy gwałtownych spadkach cen)."
+          }
+        ],
+        footerPlay: "Aplikacja Android • wkrótce w Google Play",
+        footPrivacy: "Polityka prywatności",
+        footTerms: "Regulamin",
+        footSupportLabel: "Kontakt wsparcia i RODO",
+        footDisclaimer: "TourDrop jest niezależnym serwisem monitoringu cen wycieczek i nie jest oficjalną aplikacją TUI, Itaka, Coral Travel ani Wakacje.pl."
+      },
+      uk: {
+        pageTitle: "TourDrop — UrlopRadar • Радар падіння цін на тури",
+        heroBadge: "Android • скоро в Google Play",
+        heroTitle: "Не переплачуйте за відпустку — радар ловить знижки за вас",
+        heroSub: "Порівнюємо понад 14 туроператорів Польщі (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! та ін.) із вильотом із 13 аеропортів Польщі — актуальна ціна без націнки.",
+        ctaChannels: "Перейти до каналів",
+        secondaryBtn: {
+          label: "Telegram @TourDropUA",
+          url: "https://t.me/TourDropUA",
+          icon: "tg"
+        },
+        chartHeading: "UrlopRadar • Динаміка ціни за 30 днів",
+        chartSampleTag: "Приклад динаміки",
+        dropStatus: "Падіння ціни",
+        dayUnit: "д",
+        nowLabel: "Зараз",
+        perPerson: "ос.",
+        savingsPerPersonSuffix: "з особи",
+        savingsCoupleLabel: "Економія для пари 2+0",
+        receiptOpLabel: "Ціна туроператора",
+        receiptMarkupLabel: "Націнка TourDrop",
+        receiptDirectLabel: "бронювання напряму",
+        destinations: {
+          egypt: {
+            tab: "Єгипет 4★",
+            countryStars: "Єгипет 4★ • Хургада",
+            meal: "Все включено"
+          },
+          turkey: {
+            tab: "Туреччина 5★",
+            countryStars: "Туреччина 5★ • Анталія",
+            meal: "Ультра все включено"
+          },
+          greece: {
+            tab: "Греція 4★",
+            countryStars: "Греція 4★ • Крит",
+            meal: "Все включено"
+          }
+        },
+        operatorsCaption: "Порівнюємо понад 14 туроператорів Польщі",
+        operatorsMore: "+7 інших",
+        stepsTitle: "Як працює TourDrop за 3 кроки",
+        stepsSub: "Від швидкого налаштування фільтрів до прямого бронювання без переплат.",
+        steps: [
+          {
+            title: "Налаштуй фільтри та «Улюблене»",
+            desc: "Вибір із 13 аеропортів Польщі, склад групи (пари та сім'ї з дітьми 2+1 / 2+2), харчування «Все включено», а також додавання цікавих курортів і готелів в «Улюблене» для швидкого доступу."
+          },
+          {
+            title: "Увімкни Ціновий Радар",
+            desc: "Задай бажаний бюджет — радар автоматично сканує пропозиції 14+ туроператорів, будує 30-денну історію цін і відстежує навіть короткі нічні падіння."
+          },
+          {
+            title: "Отримай сповіщення й бронюй напряму",
+            desc: "Миттєвий алерт у додатку, Telegram або на email із перевіреною ціною (включно з TFG/TFP), прогнозом температури повітря й моря та прямим переходом до бронювання."
+          }
+        ],
+        honestTitle: "Чесна модель",
+        honestPill: "0% націнки",
+        honestBody: "TourDrop — це не турагенція, ми не додаємо жодного злотого до ціни туроператора (включно з обов'язковими зборами TFG/TFP). Ви бронюєте напряму на офіційному сайті, а сервіс залишається безкоштовним завдяки партнерським програмам.",
+        channelsTitle: "Усі наші канали та соцмережі",
+        channelsSub: "Публікуємо найкращі знахідки 3 рази на тиждень — вівторок, п'ятниця та неділя (+ термінові обвали цін).",
+        channels: {
+          fbPageSub: "Facebook-сторінка",
+          fbGroupTitle: "Група Facebook",
+          fbGroupSub: "Добірки турів та обговорення",
+          tgSub: "Канал українською",
+          igSub: "Короткі відео та добірки",
+          ttSub: "Відео-огляди падінь цін",
+          ytSub: "Shorts та огляди курортів"
+        },
+        faqTitle: "Часті запитання (FAQ)",
+        faqSub: "Головне про роботу радара цін, операторів та умови бронювання.",
+        faqItems: [
+          {
+            q: "Чи TourDrop справді безкоштовний і чому 0% націнки?",
+            a: "Так, користування каналами та базовим пошуком безкоштовне. Ми не додаємо жодної націнки до ціни туроператора — сервіс підтримується завдяки партнерським програмам (комісію платить партнер, а не турист)."
+          },
+          {
+            q: "Чи можна забронювати тур напряму в TourDrop?",
+            a: "Ні, TourDrop — це незалежний ціновий радар, а не турагенція. Після вибору туру ви переходите напряму на офіційний сайт туроператора або партнера для безпечного бронювання."
+          },
+          {
+            q: "Які туроператори та аеропорти Польщі підтримуються?",
+            a: "Порівнюємо пропозиції понад 14 туроператорів Польщі (TUI, Itaka, Coral Travel, Rainbow, Exim Tours, Anex, Join UP! та інших) із вильотом із усіх 13 польських аеропортів (WAW, WMI, RDO, KTW, KRK, WRO, GDN, POZ, RZE, SZZ, LCJ, BZG, LUZ)."
+          },
+          {
+            q: "Чи враховує ціна сім'ї з дітьми (2+1, 2+2) та збори TFG/TFP?",
+            a: "Так, підтримується гнучкий склад від 1+0 до сімей 2+1 / 2+2 з точним віком дітей, відображається повна перевірена ціна (включно з обов'язковими зборами TFG/TFP) та зручний перерахунок у PLN / EUR / UAH за курсом НБП."
+          },
+          {
+            q: "Коли вийде Android-додаток і як отримувати знижки вже зараз?",
+            a: "Додаток TourDrop для Android зараз на фінальному етапі підготовки до Google Play. А вже сьогодні ви можете підписатися на наш Telegram чи соцмережі — найкращі знахідки виходять щовівторка, щоп'ятниці та щонеділі (+ термінові повідомлення при різких обвалах цін)."
+          }
+        ],
+        footerPlay: "Android • скоро в Google Play",
+        footPrivacy: "Політика конфіденційності",
+        footTerms: "Умови використання",
+        footSupportLabel: "Контакт підтримки та RODO",
+        footDisclaimer: "TourDrop — незалежний сервіс моніторингу цін турів і не є офіційним додатком TUI, Itaka, Coral Travel чи Wakacje.pl."
+      },
+      de: {
+        pageTitle: "TourDrop — UrlopRadar • Preissturz-Radar für Pauschalreisen",
+        heroBadge: "Android-App • bald bei Google Play",
+        heroTitle: "Zahlen Sie nicht zu viel für den Urlaub — unser Radar fängt Preisstürze für Sie",
+        heroSub: "Wir vergleichen über 14 Reiseveranstalter aus Polen (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! u. a.) ab 13 polnischen Flughäfen — aktueller Endpreis ohne Aufschlag.",
+        ctaChannels: "Zu den Kanälen",
+        secondaryBtn: {
+          label: "TikTok @tourdrop.radar",
+          url: "https://www.tiktok.com/@tourdrop.radar",
+          icon: "tt"
+        },
+        chartHeading: "UrlopRadar • 30-Tage-Preisverlauf",
+        chartSampleTag: "Beispielverlauf",
+        dropStatus: "Preisrückgang",
+        dayUnit: "T",
+        nowLabel: "Jetzt",
+        perPerson: "Pers.",
+        savingsPerPersonSuffix: "p. P.",
+        savingsCoupleLabel: "Ersparnis für 2 Personen",
+        receiptOpLabel: "Veranstalterpreis",
+        receiptMarkupLabel: "TourDrop-Aufschlag",
+        receiptDirectLabel: "Direktbuchung",
+        destinations: {
+          egypt: {
+            tab: "Ägypten 4★",
+            countryStars: "Ägypten 4★ • Hurghada",
+            meal: "All Inclusive"
+          },
+          turkey: {
+            tab: "Türkei 5★",
+            countryStars: "Türkei 5★ • Antalya",
+            meal: "Ultra All Inclusive"
+          },
+          greece: {
+            tab: "Griechenland 4★",
+            countryStars: "Griechenland 4★ • Kreta",
+            meal: "All Inclusive"
+          }
+        },
+        operatorsCaption: "Wir vergleichen über 14 Reiseveranstalter aus Polen",
+        operatorsMore: "+7 weitere",
+        stepsTitle: "So funktioniert TourDrop in 3 Schritten",
+        stepsSub: "Von den persönlichen Filtern bis zur direkten Buchung beim Veranstalter.",
+        steps: [
+          {
+            title: "Filter & «Favoriten» einrichten",
+            desc: "Wählen Sie aus 13 polnischen Abflughäfen, der Reisegruppe (Paare sowie Familien mit Kindern 2+1 / 2+2), Verpflegung All Inclusive und speichern Sie interessante Resorts und Hotels in den «Favoriten» für schnellen Zugriff."
+          },
+          {
+            title: "Preis-Radar aktivieren",
+            desc: "Legen Sie Ihr Wunschbudget fest — der Radar scannt automatisch Angebote von 14+ Veranstaltern, erstellt eine 30-Tage-Preishistorie und erkennt selbst kurze nächtliche Preisstürze."
+          },
+          {
+            title: "Alarm erhalten & direkt buchen",
+            desc: "Sofortiger Hinweis per App, Telegram oder E-Mail mit geprüftem Endpreis (inkl. TFG/TFP), Luft- und Wassertemperaturprognose sowie direktem Link zur Buchung."
+          }
+        ],
+        honestTitle: "Faires Modell",
+        honestPill: "0% Aufschlag",
+        honestBody: "TourDrop ist kein Reisebüro — wir schlagen keinen einzigen Złoty auf den Preis des Reiseveranstalters auf (inklusive gesetzlicher TFG/TFP-Gebühren). Sie buchen direkt auf der offiziellen Website, während der Dienst durch Partnerprogramme kostenlos bleibt.",
+        channelsTitle: "Alle unsere Kanäle & Netzwerke",
+        channelsSub: "Wir posten die besten Funde 3-mal pro Woche — dienstags, freitags und sonntags (+ akute Preisstürze).",
+        channels: {
+          fbPageSub: "Facebook-Seite",
+          fbGroupTitle: "Facebook-Gruppe",
+          fbGroupSub: "Reisedeals & Diskussionen",
+          tgSub: "Kanal auf Ukrainisch",
+          igSub: "Reels & Kurz-Highlights",
+          ttSub: "Preissturz-Kurzvideos",
+          ytSub: "Shorts & Resort-Guides"
+        },
+        faqTitle: "Häufige Fragen (FAQ)",
+        faqSub: "Die wichtigsten Antworten rund um Preisradar, Veranstalter und Buchung.",
+        faqItems: [
+          {
+            q: "Ist TourDrop wirklich kostenlos und warum gibt es 0% Aufschlag?",
+            a: "Ja, die Nutzung der Kanäle und der Basissuche ist kostenlos. Wir schlagen keinerlei Aufschlag auf den Preis des Reiseveranstalters auf — der Dienst finanziert sich über Partnerprogramme (die Provision zahlt der Partner, nicht der Reisende)."
+          },
+          {
+            q: "Kann man eine Reise direkt bei TourDrop buchen?",
+            a: "Nein, TourDrop ist ein unabhängiger Preisradar und kein Reisebüro. Nach Auswahl des Angebots wechseln Sie direkt zur offiziellen Website des Reiseveranstalters oder Partners, um sicher zu buchen."
+          },
+          {
+            q: "Welche Reiseveranstalter und polnischen Flughäfen werden unterstützt?",
+            a: "Wir vergleichen Angebote von über 14 polnischen Reiseveranstaltern (TUI, Itaka, Coral Travel, Rainbow, Exim Tours, Anex, Join UP! u. a.) mit Abflug ab allen 13 polnischen Flughäfen (WAW, WMI, RDO, KTW, KRK, WRO, GDN, POZ, RZE, SZZ, LCJ, BZG, LUZ)."
+          },
+          {
+            q: "Berücksichtigt der Preis Familien mit Kindern (2+1, 2+2) und TFG/TFP-Gebühren?",
+            a: "Ja, unterstützt werden flexible Gruppen von 1+0 bis zu Familien 2+1 / 2+2 mit exaktem Kindesalter, der volle geprüfte Endpreis (inklusive gesetzlicher TFG/TFP-Gebühren) sowie eine bequeme Umrechnung in PLN / EUR / UAH zum NBP-Kurs."
+          },
+          {
+            q: "Wann erscheint die Android-App und wie erhalte ich schon jetzt Deals?",
+            a: "Die Android-App von TourDrop befindet sich in der finalen Vorbereitung für Google Play. Schon heute können Sie unserem Telegram oder unseren sozialen Kanälen folgen — die besten Funde erscheinen jeden Dienstag, Freitag und Sonntag (+ Eilmeldungen bei starken Preisstürzen)."
+          }
+        ],
+        footerPlay: "Android-App • bald bei Google Play",
+        footPrivacy: "Datenschutzerklärung",
+        footTerms: "Nutzungsbedingungen",
+        footSupportLabel: "Support & DSGVO/RODO",
+        footDisclaimer: "TourDrop ist ein unabhängiger Preisüberwachungsdienst und keine offizielle App von TUI, Itaka, Coral Travel oder Wakacje.pl."
+      },
+      en: {
+        pageTitle: "TourDrop — UrlopRadar • Holiday Price Drop Radar",
+        heroBadge: "Android App • coming soon on Google Play",
+        heroTitle: "Don't overpay for holidays — our radar catches price drops for you",
+        heroSub: "Comparing 14+ Polish tour operators (TUI, Itaka, Coral Travel, Rainbow, Exim, Anex, Join UP! & more) departing from 13 Polish airports — live operator price with zero markup.",
+        ctaChannels: "Go to channels",
+        secondaryBtn: {
+          label: "TikTok @tourdrop.radar",
+          url: "https://www.tiktok.com/@tourdrop.radar",
+          icon: "tt"
+        },
+        chartHeading: "UrlopRadar • 30-Day Price Trend",
+        chartSampleTag: "Sample trend",
+        dropStatus: "Price drop",
+        dayUnit: "d",
+        nowLabel: "Now",
+        perPerson: "pers.",
+        savingsPerPersonSuffix: "per person",
+        savingsCoupleLabel: "Savings for a couple (2+0)",
+        receiptOpLabel: "Operator price",
+        receiptMarkupLabel: "TourDrop markup",
+        receiptDirectLabel: "direct booking",
+        destinations: {
+          egypt: {
+            tab: "Egypt 4★",
+            countryStars: "Egypt 4★ • Hurghada",
+            meal: "All Inclusive"
+          },
+          turkey: {
+            tab: "Turkey 5★",
+            countryStars: "Turkey 5★ • Antalya",
+            meal: "Ultra All Inclusive"
+          },
+          greece: {
+            tab: "Greece 4★",
+            countryStars: "Greece 4★ • Crete",
+            meal: "All Inclusive"
+          }
+        },
+        operatorsCaption: "Comparing 14+ tour operators from Poland",
+        operatorsMore: "+7 more",
+        stepsTitle: "How TourDrop works in 3 steps",
+        stepsSub: "From smart filters to direct operator booking without middleman fees.",
+        steps: [
+          {
+            title: "Set filters & «Favorites»",
+            desc: "Choose from 13 Polish airports, party size (couples and families with kids 2+1 / 2+2), All Inclusive board, and save standout resorts and hotels to «Favorites» for instant access."
+          },
+          {
+            title: "Turn on the Price Radar",
+            desc: "Set your target budget — the radar automatically scans 14+ tour operators, builds a 30-day price history, and catches even brief overnight price drops."
+          },
+          {
+            title: "Get alerted & book directly",
+            desc: "Instant alerts via app, Telegram, or email featuring verified pricing (including TFG/TFP), air and sea temperature forecasts, and a direct booking link."
+          }
+        ],
+        honestTitle: "Honest model",
+        honestPill: "0% markup",
+        honestBody: "TourDrop is not a travel agency — we never add a single PLN to the tour operator's price (including mandatory TFG/TFP fees). You book directly on the official website, and the service stays free through affiliate partnerships.",
+        channelsTitle: "All our channels & communities",
+        channelsSub: "We share top finds 3 times a week — Tuesday, Friday, and Sunday (+ urgent price crashes).",
+        channels: {
+          fbPageSub: "Facebook Page",
+          fbGroupTitle: "Facebook Group",
+          fbGroupSub: "Tour deals & discussions",
+          tgSub: "Channel in Ukrainian",
+          igSub: "Reels & quick picks",
+          ttSub: "Price drop short videos",
+          ytSub: "Shorts & resort guides"
+        },
+        faqTitle: "Frequently Asked Questions (FAQ)",
+        faqSub: "Key details about how the price radar works, supported operators, and booking.",
+        faqItems: [
+          {
+            q: "Is TourDrop really free and why is there 0% markup?",
+            a: "Yes, using our channels and basic search is free. We never add any markup to the tour operator's price — the service is sustained through affiliate programs (the partner pays the commission, not the traveler)."
+          },
+          {
+            q: "Can I book a holiday directly inside TourDrop?",
+            a: "No, TourDrop is an independent price radar, not a travel agency. Once you pick a tour, you go directly to the official tour operator or partner website to complete your booking safely."
+          },
+          {
+            q: "Which tour operators and Polish airports are supported?",
+            a: "We compare offers from 14+ Polish tour operators (TUI, Itaka, Coral Travel, Rainbow, Exim Tours, Anex, Join UP!, and others) departing from all 13 Polish airports (WAW, WMI, RDO, KTW, KRK, WRO, GDN, POZ, RZE, SZZ, LCJ, BZG, LUZ)."
+          },
+          {
+            q: "Does the price include families with kids (2+1, 2+2) and TFG/TFP fees?",
+            a: "Yes, flexible party sizes from 1+0 to 2+1 / 2+2 families with exact child ages are supported, showing the full verified price (including mandatory TFG/TFP fees) and handy conversion to PLN / EUR / UAH at NBP exchange rates."
+          },
+          {
+            q: "When will the Android app launch and how can I catch deals right now?",
+            a: "The TourDrop Android app is in its final stage of preparation for Google Play. Already today you can follow our Telegram or social channels — top finds are published every Tuesday, Friday, and Sunday (+ urgent alerts on sharp price drops)."
+          }
+        ],
+        footerPlay: "Android App • coming soon on Google Play",
+        footPrivacy: "Privacy Policy",
+        footTerms: "Terms of Service",
+        footSupportLabel: "Support & GDPR/RODO",
+        footDisclaimer: "TourDrop is an independent tour price monitoring service and is not affiliated with TUI, Itaka, Coral Travel, or Wakacje.pl."
+      }
+    };
+
+    let currentLang = 'pl';
+    let currentDest = 'egypt';
+    let chartAnimFrame = null;
+    let chartLoopTimer = null;
+    let chartRunToken = 0;
+
+    function formatPriceSpaces(num) {
+      return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function stopChartTimers() {
+      chartRunToken++;
+      if (chartAnimFrame !== null) {
+        cancelAnimationFrame(chartAnimFrame);
+        chartAnimFrame = null;
+      }
+      if (chartLoopTimer !== null) {
+        clearTimeout(chartLoopTimer);
+        chartLoopTimer = null;
+      }
+    }
+
+    function buildSharpPath(coords) {
+      if (!coords.length) return '';
+      let d = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+      for (let i = 1; i < coords.length; i++) {
+        d += ` L ${coords[i].x.toFixed(1)} ${coords[i].y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function computeCoords(points) {
+      const minX = 46;
+      const maxX = 714;
+      const minY = 98;
+      const maxY = 218;
+      const maxVal = Math.max(...points);
+      const minVal = Math.min(...points);
+      const span = Math.max(1, maxVal - minVal);
+      return points.map((val, idx) => {
+        const x = minX + (idx / (points.length - 1)) * (maxX - minX);
+        const norm = (maxVal - val) / span;
+        const y = minY + norm * (maxY - minY);
+        return { x, y, val };
+      });
+    }
+
+    function computeCumulativeLengths(coords) {
+      const lengths = [0];
+      let acc = 0;
+      for (let i = 1; i < coords.length; i++) {
+        acc += Math.hypot(coords[i].x - coords[i - 1].x, coords[i].y - coords[i - 1].y);
+        lengths.push(acc);
+      }
+      return lengths;
+    }
+
+    function getPointAtPolylineDist(coords, cumLengths, dist) {
+      const total = cumLengths[cumLengths.length - 1];
+      if (dist <= 0) return coords[0];
+      if (dist >= total) return coords[coords.length - 1];
+      for (let i = 1; i < cumLengths.length; i++) {
+        if (dist <= cumLengths[i]) {
+          const segStart = cumLengths[i - 1];
+          const segLen = Math.max(0.0001, cumLengths[i] - segStart);
+          const ratio = (dist - segStart) / segLen;
+          return {
+            x: coords[i - 1].x + (coords[i].x - coords[i - 1].x) * ratio,
+            y: coords[i - 1].y + (coords[i].y - coords[i - 1].y) * ratio
+          };
+        }
+      }
+      return coords[coords.length - 1];
+    }
+
+    function populateSvgPointsAndAxis(coords, t) {
+      const pointsLayer = document.getElementById('chart-points-layer');
+      const axisLayer = document.getElementById('chart-xaxis-layer');
+      const svgNS = 'http://www.w3.org/2000/svg';
+
+      pointsLayer.innerHTML = '';
+      axisLayer.innerHTML = '';
+
+      const pointNodes = [];
+
+      coords.forEach((pt, idx) => {
+        const isLast = idx === coords.length - 1;
+        const isKey = Object.prototype.hasOwnProperty.call(LABEL_CONFIG, idx);
+
+        const dot = document.createElementNS(svgNS, 'circle');
+        dot.setAttribute('cx', pt.x.toFixed(1));
+        dot.setAttribute('cy', pt.y.toFixed(1));
+        dot.setAttribute('r', isLast ? '5' : (isKey ? '4' : '2.8'));
+        dot.setAttribute('fill', isLast ? '#2dd4bf' : (idx % 2 === 1 ? '#7dd3fc' : '#2dd4bf'));
+        dot.setAttribute('stroke', '#071424');
+        dot.setAttribute('stroke-width', '1.6');
+        dot.setAttribute('class', 'svg-vertex-dot');
+        dot.setAttribute('opacity', '0');
+        pointsLayer.appendChild(dot);
+
+        let labelEl = null;
+        if (isKey) {
+          const cfg = LABEL_CONFIG[idx];
+          const isAbove = cfg.pos === 'above';
+          const dy = isAbove ? -14 : 12;
+          const midClass = cfg.keepMobile ? '' : ' svg-price-label--mid';
+          labelEl = document.createElementNS(svgNS, 'text');
+          labelEl.setAttribute('x', pt.x.toFixed(1));
+          labelEl.setAttribute('y', (pt.y + dy).toFixed(1));
+          labelEl.setAttribute('text-anchor', cfg.anchor);
+          labelEl.setAttribute('dominant-baseline', isAbove ? 'auto' : 'hanging');
+          labelEl.setAttribute('class', `svg-price-label ${cfg.cls}${midClass}`);
+          labelEl.setAttribute('opacity', '0');
+          labelEl.textContent = isLast ? `${formatPriceSpaces(pt.val)} PLN` : formatPriceSpaces(pt.val);
+          pointsLayer.appendChild(labelEl);
+        }
+
+        pointNodes.push({ dot, labelEl });
+
+        // X-axis label
+        const xLabel = document.createElementNS(svgNS, 'text');
+        xLabel.setAttribute('x', pt.x.toFixed(1));
+        xLabel.setAttribute('y', '286');
+        let anchor = 'middle';
+        if (idx === 0) anchor = 'start';
+        else if (isLast) anchor = 'end';
+        xLabel.setAttribute('text-anchor', anchor);
+
+        if (isLast) {
+          xLabel.setAttribute('class', 'svg-axis-now');
+          xLabel.textContent = t.nowLabel;
+        } else {
+          const oddClass = idx % 2 === 1 ? ' svg-axis-odd' : '';
+          xLabel.setAttribute('class', `svg-axis-label${oddClass}`);
+          xLabel.textContent = `${DAY_OFFSETS[idx]}${t.dayUnit}`;
+        }
+        axisLayer.appendChild(xLabel);
+      });
+
+      return pointNodes;
+    }
+
+    function runChartLoop(destKey, coords, cumLengths, pointNodes) {
+      const token = chartRunToken;
+      const linePath = document.getElementById('chart-line-path');
+      const areaPath = document.getElementById('chart-area-path');
+      const halo = document.getElementById('chart-dot-halo');
+      const core = document.getElementById('chart-dot-core');
+      const guide = document.getElementById('chart-drop-guide');
+
+      const totalLen = cumLengths[cumLengths.length - 1];
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function showFinalState() {
+        const lastPt = coords[coords.length - 1];
+        linePath.style.strokeDasharray = 'none';
+        linePath.style.strokeDashoffset = '0';
+        areaPath.setAttribute('opacity', '1');
+        halo.setAttribute('cx', lastPt.x.toFixed(1));
+        halo.setAttribute('cy', lastPt.y.toFixed(1));
+        core.setAttribute('cx', lastPt.x.toFixed(1));
+        core.setAttribute('cy', lastPt.y.toFixed(1));
+        guide.classList.add('visible');
+        pointNodes.forEach(({ dot, labelEl }) => {
+          dot.setAttribute('opacity', '1');
+          if (labelEl) labelEl.setAttribute('opacity', '1');
+        });
+      }
+
+      if (reduceMotion || totalLen <= 0) {
+        showFinalState();
+        return;
+      }
+
+      function startPass() {
+        if (token !== chartRunToken) return;
+
+        guide.classList.remove('visible');
+        linePath.style.strokeDasharray = `${totalLen.toFixed(2)} ${totalLen.toFixed(2)}`;
+        linePath.style.strokeDashoffset = `${totalLen.toFixed(2)}`;
+        areaPath.setAttribute('opacity', '0');
+
+        pointNodes.forEach(({ dot, labelEl }) => {
+          dot.setAttribute('opacity', '0');
+          if (labelEl) labelEl.setAttribute('opacity', '0');
+        });
+
+        halo.setAttribute('cx', coords[0].x.toFixed(1));
+        halo.setAttribute('cy', coords[0].y.toFixed(1));
+        core.setAttribute('cx', coords[0].x.toFixed(1));
+        core.setAttribute('cy', coords[0].y.toFixed(1));
+
+        const startTime = performance.now();
+
+        function tick(now) {
+          if (token !== chartRunToken) return;
+
+          const elapsed = now - startTime;
+          const linearT = Math.min(1, elapsed / ANIM_DURATION_MS);
+          const currentDist = linearT * totalLen;
+
+          linePath.style.strokeDashoffset = `${(totalLen - currentDist).toFixed(2)}`;
+          areaPath.setAttribute('opacity', `${(linearT * 0.92).toFixed(3)}`);
+
+          const pt = getPointAtPolylineDist(coords, cumLengths, currentDist);
+          halo.setAttribute('cx', pt.x.toFixed(2));
+          halo.setAttribute('cy', pt.y.toFixed(2));
+          core.setAttribute('cx', pt.x.toFixed(2));
+          core.setAttribute('cy', pt.y.toFixed(2));
+
+          for (let i = 0; i < cumLengths.length; i++) {
+            if (currentDist + 0.5 >= cumLengths[i]) {
+              pointNodes[i].dot.setAttribute('opacity', '1');
+              if (pointNodes[i].labelEl) {
+                pointNodes[i].labelEl.setAttribute('opacity', '1');
+              }
+            }
+          }
+
+          if (linearT < 1) {
+            chartAnimFrame = requestAnimationFrame(tick);
+          } else {
+            chartAnimFrame = null;
+            showFinalState();
+            chartLoopTimer = setTimeout(() => {
+              chartLoopTimer = null;
+              if (token === chartRunToken) {
+                startPass();
+              }
+            }, HOLD_DURATION_MS);
+          }
+        }
+
+        chartAnimFrame = requestAnimationFrame(tick);
+      }
+
+      startPass();
+    }
+
+    function renderChart(destKey) {
+      stopChartTimers();
+
+      const data = DEST_DATA[destKey] || DEST_DATA.egypt;
+      const t = I18N[currentLang] || I18N.pl;
+      const dText = t.destinations[destKey] || t.destinations.egypt;
+
+      // Update floating glass card & savings & receipt strip synchronously
+      document.getElementById('floating-status-text').textContent = t.dropStatus;
+      document.getElementById('floating-dest').textContent = dText.countryStars;
+      document.getElementById('floating-meal').textContent = dText.meal;
+      document.getElementById('floating-old-price').textContent = `${data.oldPrice} PLN`;
+      document.getElementById('floating-new-price').textContent = `${data.newPrice} PLN / ${t.perPerson}`;
+      document.getElementById('floating-savings-main').textContent = `${data.dropAbs} (${data.dropPct} ${t.savingsPerPersonSuffix})`;
+      document.getElementById('floating-savings-sub').textContent = `${t.savingsCoupleLabel}: ${data.pairAbs}`;
+
+      document.getElementById('receipt-line').textContent =
+        `${t.receiptOpLabel}: ${data.newPrice} PLN/${t.perPerson} • ${t.receiptMarkupLabel}: 0 PLN (${t.receiptDirectLabel})`;
+
+      const coords = computeCoords(data.points);
+      const cumLengths = computeCumulativeLengths(coords);
+      const linePathD = buildSharpPath(coords);
+      const areaPathD = `${linePathD} L ${coords[coords.length - 1].x.toFixed(1)} 226 L ${coords[0].x.toFixed(1)} 226 Z`;
+
+      const linePath = document.getElementById('chart-line-path');
+      const areaPath = document.getElementById('chart-area-path');
+      const guide = document.getElementById('chart-drop-guide');
+
+      linePath.setAttribute('d', linePathD);
+      areaPath.setAttribute('d', areaPathD);
+
+      const lastPt = coords[coords.length - 1];
+      guide.setAttribute('x1', lastPt.x.toFixed(1));
+      guide.setAttribute('x2', lastPt.x.toFixed(1));
+      guide.setAttribute('y1', '98');
+      guide.setAttribute('y2', lastPt.y.toFixed(1));
+
+      const pointNodes = populateSvgPointsAndAxis(coords, t);
+      runChartLoop(destKey, coords, cumLengths, pointNodes);
+    }
+
+    function selectDestination(destKey) {
+      if (!DEST_DATA[destKey]) return;
+      currentDest = destKey;
+      document.querySelectorAll('.chart-tab').forEach(btn => {
+        const isActive = btn.dataset.dest === destKey;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      renderChart(destKey);
+    }
+
+    function renderFaq(t) {
+      const container = document.getElementById('faq-list');
+      const prevOpen = Array.from(container.querySelectorAll('details')).map(d => d.open);
+
+      container.innerHTML = t.faqItems.map((item, idx) => {
+        const shouldOpen = prevOpen.length === t.faqItems.length ? prevOpen[idx] : idx === 0;
+        return `
+          <details class="faq-item"${shouldOpen ? ' open' : ''}>
+            <summary class="faq-summary">
+              <span>${item.q}</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-answer">${item.a}</div>
+          </details>
+        `;
+      }).join('');
+    }
+
     function setLang(lang) {
-      const t = I18N[lang] || I18N.en;
-      try { localStorage.setItem('td_lang', lang); } catch (_) {}
-      document.documentElement.lang = lang;
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      const resolved = I18N[lang] ? lang : 'pl';
+      currentLang = resolved;
+      try { localStorage.setItem('td_lang', resolved); } catch (_) {}
+
+      const t = I18N[resolved];
+      document.documentElement.lang = resolved;
+      document.title = t.pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === resolved);
+      });
+
+      document.getElementById('hero-badge-text').textContent = t.heroBadge;
       document.getElementById('hero-title').textContent = t.heroTitle;
       document.getElementById('hero-sub').textContent = t.heroSub;
-      document.getElementById('cta-play').textContent = t.ctaPlay;
-      document.getElementById('cta-privacy').textContent = t.ctaPrivacy;
-      document.getElementById('cta-terms').textContent = t.ctaTerms;
+      document.getElementById('cta-channels').textContent = t.ctaChannels;
+
+      const secBtn = document.getElementById('cta-dynamic');
+      secBtn.href = t.secondaryBtn.url;
+      document.getElementById('cta-dynamic-icon').innerHTML = SECONDARY_ICONS[t.secondaryBtn.icon] || '';
+      document.getElementById('cta-dynamic-label').textContent = t.secondaryBtn.label;
+
+      document.getElementById('chart-heading').textContent = t.chartHeading;
+      document.getElementById('chart-sample-tag').textContent = t.chartSampleTag;
+      document.getElementById('tab-egypt').textContent = t.destinations.egypt.tab;
+      document.getElementById('tab-turkey').textContent = t.destinations.turkey.tab;
+      document.getElementById('tab-greece').textContent = t.destinations.greece.tab;
+
+      document.getElementById('operators-caption').textContent = t.operatorsCaption;
+      document.getElementById('operators-more-chip').textContent = t.operatorsMore;
+
+      document.getElementById('steps-title').textContent = t.stepsTitle;
+      document.getElementById('steps-sub').textContent = t.stepsSub;
+      document.getElementById('steps-grid').innerHTML = t.steps.map((step, idx) => `
+        <article class="glass-card step-card">
+          <div class="step-top">
+            <span class="step-num-icon" aria-hidden="true">
+              ${STEP_ICONS[idx]}
+              <span class="step-badge-num">${idx + 1}</span>
+            </span>
+            <h3>${step.title}</h3>
+          </div>
+          <p>${step.desc}</p>
+        </article>
+      `).join('');
+
+      document.getElementById('honest-title').textContent = t.honestTitle;
+      document.getElementById('honest-pill').textContent = t.honestPill;
+      document.getElementById('honest-body').textContent = t.honestBody;
+
       document.getElementById('channels-title').textContent = t.channelsTitle;
-      document.getElementById('channels-body').textContent = t.channelsBody;
-      document.getElementById('label-fb-page').textContent = t.fbPageLabel;
-      document.getElementById('title-fb-group').textContent = t.fbGroupTitle;
-      document.getElementById('label-fb-group').textContent = t.fbGroupLabel;
-      document.getElementById('label-tg-channel').textContent = t.tgChannelLabel;
-      document.getElementById('disclaimer').textContent = t.disclaimer;
+      document.getElementById('channels-sub').textContent = t.channelsSub;
+      document.getElementById('ch-fbpage-sub').textContent = t.channels.fbPageSub;
+      document.getElementById('ch-fbgroup-title').textContent = t.channels.fbGroupTitle;
+      document.getElementById('ch-fbgroup-sub').textContent = t.channels.fbGroupSub;
+      document.getElementById('ch-tg-sub').textContent = t.channels.tgSub;
+      document.getElementById('ch-ig-sub').textContent = t.channels.igSub;
+      document.getElementById('ch-tt-sub').textContent = t.channels.ttSub;
+      document.getElementById('ch-yt-sub').textContent = t.channels.ytSub;
+
+      document.getElementById('faq-title').textContent = t.faqTitle;
+      document.getElementById('faq-sub').textContent = t.faqSub;
+      renderFaq(t);
+
+      document.getElementById('footer-play-text').textContent = t.footerPlay;
       document.getElementById('foot-privacy').textContent = t.footPrivacy;
       document.getElementById('foot-terms').textContent = t.footTerms;
-      document.getElementById('features-grid').innerHTML = t.features
-        .map(([title, desc]) => `<div class="feature"><strong>${title}</strong><span>${desc}</span></div>`)
-        .join('');
+      document.getElementById('foot-support-label').textContent = t.footSupportLabel;
+      document.getElementById('foot-disclaimer').textContent = t.footDisclaimer;
+
+      renderChart(currentDest);
     }
-    let saved = 'pl';
-    try { saved = localStorage.getItem('td_lang') || 'pl'; } catch (_) {}
-    setLang(I18N[saved] ? saved : 'pl');
+
+    function detectInitialLanguage() {
+      // 1. Highest priority: URL parameter ?lang=pl|uk|de|en
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = (params.get('lang') || '').trim().toLowerCase();
+        if (I18N[urlLang]) return urlLang;
+      } catch (_) {}
+
+      // 2. Saved preference in localStorage
+      try {
+        const saved = (localStorage.getItem('td_lang') || '').trim().toLowerCase();
+        if (I18N[saved]) return saved;
+      } catch (_) {}
+
+      // 3. Browser language detection: uk -> uk, de -> de, en -> en, else -> pl
+      const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || ''];
+      for (const raw of navLangs) {
+        const code = String(raw || '').trim().toLowerCase().split('-')[0];
+        if (code === 'uk') return 'uk';
+        if (code === 'de') return 'de';
+        if (code === 'en') return 'en';
+        if (code) return 'pl';
+      }
+      return 'pl';
+    }
+
+    setLang(detectInitialLanguage());
   </script>
 </body>
 </html>
