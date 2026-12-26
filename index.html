@@ -913,6 +913,255 @@
       color: var(--text-soft);
     }
 
+    /* Pre-Departure Visa & Insurance Advisory Block */
+    .advisory-card {
+      padding: 26px 24px;
+      border-color: var(--glass-border-teal);
+    }
+
+    .advisory-controls {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .advisory-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .advisory-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--teal-bright);
+    }
+
+    .adv-seg-group {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(6, 19, 34, 0.68);
+      border: 1px solid rgba(148, 197, 232, 0.16);
+      flex-wrap: nowrap;
+    }
+
+    .adv-seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 40px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex: 1 1 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .adv-seg-btn:hover {
+      color: #ffffff;
+      background: rgba(45, 212, 191, 0.10);
+    }
+
+    .adv-seg-btn.active {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.28) 0%, rgba(45, 212, 191, 0.18) 100%);
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.45);
+    }
+
+    .adv-select {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 36px 10px 14px;
+      border-radius: 14px;
+      background: rgba(6, 19, 34, 0.78);
+      border: 1px solid rgba(148, 197, 232, 0.22);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .adv-select:focus {
+      border-color: var(--teal-bright);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+    }
+
+    .adv-results-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .adv-panel {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(8, 22, 40, 0.72);
+      border: 1px solid rgba(148, 197, 232, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .adv-panel--visa {
+      border-color: rgba(45, 212, 191, 0.26);
+    }
+
+    .adv-panel--ins {
+      border-color: rgba(255, 107, 74, 0.28);
+    }
+
+    .adv-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .adv-panel-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .adv-status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .adv-status--ok {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      color: #86efac;
+    }
+
+    .adv-status--voa {
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      color: var(--teal-bright);
+    }
+
+    .adv-status--evisa {
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+    }
+
+    .adv-status--req {
+      background: rgba(255, 107, 74, 0.18);
+      border: 1px solid rgba(255, 107, 74, 0.45);
+      color: #ffb4a2;
+    }
+
+    .adv-headline {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .adv-copy {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-soft);
+    }
+
+    .adv-subbox {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(6, 19, 34, 0.65);
+      border: 1px solid rgba(148, 197, 232, 0.14);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .adv-bullets {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-soft);
+    }
+
+    .adv-fee-chip {
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 107, 74, 0.14);
+      border: 1px solid rgba(255, 107, 74, 0.36);
+      color: #ffd0c4;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .adv-cost-box {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      color: #e2faf7;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .adv-providers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .adv-provider-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 34, 58, 0.78);
+      border: 1px solid rgba(148, 197, 232, 0.18);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .adv-partner-wrap {
+      margin-top: 2px;
+    }
+
+    .adv-disclaimer {
+      margin: 14px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
+    }
+
     /* 6 Social Channels Section */
     .channels-card {
       padding: 28px 24px;
@@ -1174,6 +1423,12 @@
       .channels-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .advisory-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+      .advisory-field--days {
+        grid-column: 1 / -1;
+      }
       .chart-stage {
         padding-top: 96px;
       }
@@ -1212,6 +1467,21 @@
       }
       .steps-grid .step-card:last-child {
         grid-column: auto;
+      }
+      .advisory-card {
+        padding: 20px 14px;
+      }
+      .advisory-controls,
+      .adv-results-grid {
+        grid-template-columns: 1fr;
+      }
+      .adv-seg-group {
+        flex-wrap: wrap;
+      }
+      .adv-seg-btn {
+        flex: 1 1 calc(50% - 4px);
+        min-height: 42px;
+        font-size: 12px;
       }
       .chart-card {
         padding: 14px 12px 14px;
@@ -1494,6 +1764,73 @@
         </div>
       </section>
 
+      <!-- Pre-Departure: Visa & Insurance Advisory -->
+      <section class="section-block" id="advisory" aria-labelledby="advisory-title">
+        <div class="glass-card advisory-card">
+          <div class="section-header" style="margin-bottom: 0;">
+            <h2 id="advisory-title"></h2>
+            <p id="advisory-sub"></p>
+          </div>
+
+          <div class="advisory-controls">
+            <div class="advisory-field">
+              <span class="advisory-label" id="adv-cit-label"></span>
+              <div class="adv-seg-group" role="group" aria-labelledby="adv-cit-label">
+                <button type="button" class="adv-seg-btn" data-cit="eu" onclick="setAdvisoryCitizenship('eu')" id="adv-cit-eu"></button>
+                <button type="button" class="adv-seg-btn active" data-cit="ua" onclick="setAdvisoryCitizenship('ua')" id="adv-cit-ua"></button>
+                <button type="button" class="adv-seg-btn" data-cit="other" onclick="setAdvisoryCitizenship('other')" id="adv-cit-other"></button>
+              </div>
+            </div>
+
+            <div class="advisory-field">
+              <label class="advisory-label" for="adv-country-select" id="adv-country-label"></label>
+              <select class="adv-select" id="adv-country-select" onchange="setAdvisoryCountry(this.value)"></select>
+            </div>
+
+            <div class="advisory-field advisory-field--days">
+              <span class="advisory-label" id="adv-days-label"></span>
+              <div class="adv-seg-group" role="group" aria-labelledby="adv-days-label">
+                <button type="button" class="adv-seg-btn active" data-days="7" onclick="setAdvisoryDays(7)" id="adv-days-7"></button>
+                <button type="button" class="adv-seg-btn" data-days="10" onclick="setAdvisoryDays(10)" id="adv-days-10"></button>
+                <button type="button" class="adv-seg-btn" data-days="14" onclick="setAdvisoryDays(14)" id="adv-days-14"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="adv-results-grid" aria-live="polite">
+            <article class="adv-panel adv-panel--visa">
+              <div class="adv-panel-top">
+                <h3 class="adv-panel-title" id="adv-visa-card-title"></h3>
+                <span class="adv-status-pill" id="adv-visa-status-pill"></span>
+              </div>
+              <div class="adv-headline" id="adv-visa-headline"></div>
+              <p class="adv-copy" id="adv-visa-summary"></p>
+              <div class="adv-subbox" id="adv-visa-passport"></div>
+              <ul class="adv-bullets" id="adv-visa-highlights"></ul>
+              <span class="adv-fee-chip" id="adv-visa-fee" style="display: none;"></span>
+            </article>
+
+            <article class="adv-panel adv-panel--ins">
+              <div class="adv-panel-top">
+                <h3 class="adv-panel-title" id="adv-ins-card-title"></h3>
+              </div>
+              <p class="adv-copy" id="adv-ins-warning"></p>
+              <div class="adv-subbox" id="adv-ins-recommended"></div>
+              <div class="adv-cost-box" id="adv-ins-cost"></div>
+              <div>
+                <div class="advisory-label" id="adv-ins-providers-label" style="margin-bottom: 6px;"></div>
+                <div class="adv-providers" id="adv-ins-providers"></div>
+              </div>
+              <div class="adv-partner-wrap" id="adv-partner-wrap" style="display: none;">
+                <a class="btn btn-coral" id="adv-partner-btn" href="#" target="_blank" rel="noopener noreferrer"></a>
+              </div>
+            </article>
+          </div>
+
+          <p class="adv-disclaimer" id="adv-disclaimer"></p>
+        </div>
+      </section>
+
       <!-- All 6 Social Channels -->
       <section class="section-block" id="channels" aria-labelledby="channels-title">
         <div class="glass-card channels-card">
@@ -1640,6 +1977,8 @@
   </div>
 
   <script>
+    const INSURANCE_PARTNER_URL = "";
+
     // Logo loader with safe monogram fallback if assets/app_icon.png is unavailable
     (function initBrandLogo() {
       const img = document.getElementById('brand-logo');
@@ -1758,12 +2097,12 @@
         stepsSub: "Od konfiguracji filtrów do bezpośredniej rezerwacji bez ukrytych kosztów.",
         steps: [
           {
-            title: "Ustaw filtry i «Ulubione»",
-            desc: "Wybierz spośród 13 lotnisk w Polsce, skład grupy (pary oraz rodziny z dziećmi 2+1 / 2+2), wyżywienie All Inclusive oraz dodaj wybrane kurorty i hotele do «Ulubionych», aby mieć do nich szybki dostęp."
+            title: "Ustaw filtry i «Ulubione» ❤️",
+            desc: "Wybierz spośród 13 lotnisk w Polsce, skład grupy (pary oraz rodziny z dziećmi 2+1 / 2+2), wyżywienie All Inclusive i dodaj wybrane hotele do «Ulubionych» ❤️ — aktywuj dzwonek 🔔, aby dostawać automatyczny alert, gdy cena hotelu spadnie."
           },
           {
-            title: "Włącz Radar Cenowy",
-            desc: "Określ swój docelowy budżet — radar automatycznie skanuje oferty ponad 14 touroperatorów, buduje 30-dniową historię cen i wychwytuje nawet krótkie nocne spadki."
+            title: "Włącz Radar Cenowy (do 3x dziennie)",
+            desc: "Określ swój docelowy budżet — radar automatycznie sprawdza oferty ponad 14 touroperatorów do 3 razy dziennie (rano, po południu, wieczorem), buduje 30-dniową historię cen i wyłapuje spadki."
           },
           {
             title: "Odbierz alert i rezerwuj bezpośrednio",
@@ -1773,6 +2112,21 @@
         honestTitle: "Uczciwy model",
         honestPill: "0% prowizji",
         honestBody: "TourDrop nie jest biurem podróży — nie doliczamy ani jednego złotego do ceny touroperatora (wraz z obowiązkowymi składkami TFG/TFP). Rezerwujesz bezpośrednio na oficjalnej stronie organizatora, a serwis pozostaje darmowy dzięki programom partnerskim.",
+        advisoryUi: {
+          title: "Przed wylotem: wiza i ubezpieczenie",
+          sub: "Szybki przewodnik dla 23 kierunków wakacyjnych — zasady wjazdu i orientacyjny budżet polisy w Polsce.",
+          citLabel: "Obywatelstwo podróżnego",
+          citEu: "🇪🇺 Obywatel UE",
+          citUa: "🇺🇦 Obywatel Ukrainy",
+          citOther: "🌍 Inne (spoza UE)",
+          countryLabel: "Kraj docelowy (23 kierunki)",
+          daysLabel: "Czas podróży",
+          daysSuffix: "dni",
+          visaCardTitle: "Wiza i dokumenty wjazdu",
+          insCardTitle: "Ubezpieczenie podróży",
+          providersLabel: "Licencjonowani ubezpieczyciele i porównywarki w Polsce (informacyjnie)",
+          partnerBtn: "Porównaj ubezpieczenia"
+        },
         channelsTitle: "Nasze kanały i społeczności",
         channelsSub: "Publikujemy najlepsze okazje 3 razy w tygodniu — we wtorek, piątek i niedzielę (+ pilne spadki cen).",
         channels: {
@@ -1794,6 +2148,10 @@
           {
             q: "Czy mogę zarezerwować wycieczkę bezpośrednio w TourDrop?",
             a: "Nie, TourDrop jest niezależnym radarem cenowym, a nie biurem podróży. Po wyborze oferty przechodzisz bezpośrednio na oficjalną stronę touroperatora lub partnera, aby bezpiecznie dokończyć rezerwację."
+          },
+          {
+            q: "Jak często sprawdzane są Radary Cenowe i dzwonek 🔔 w «Ulubionych» ❤️?",
+            a: "Radary cenowe sprawdzają oferty automatycznie do 3 razy dziennie (rano, po południu i wieczorem). Ponadto dla hoteli zapisanych w «Ulubionych» ❤️ możesz włączyć dzwonek 🔔 monitoringu — aplikacja automatycznie wyśle alert, gdy tylko wybrany hotel stanieje."
           },
           {
             q: "Jakie biura podróży i lotniska w Polsce są obsługiwane?",
@@ -1859,12 +2217,12 @@
         stepsSub: "Від швидкого налаштування фільтрів до прямого бронювання без переплат.",
         steps: [
           {
-            title: "Налаштуй фільтри та «Улюблене»",
-            desc: "Вибір із 13 аеропортів Польщі, склад групи (пари та сім'ї з дітьми 2+1 / 2+2), харчування «Все включено», а також додавання цікавих курортів і готелів в «Улюблене» для швидкого доступу."
+            title: "Налаштуй фільтри та «Улюблене» ❤️",
+            desc: "Вибір із 13 аеропортів Польщі, склад групи (пари та сім'ї з дітьми 2+1 / 2+2), харчування «Все включено», а також збереження готелів в «Улюблене» ❤️ із дзвіночком 🔔 моніторингу, щоб миттєво знати про зниження ціни."
           },
           {
-            title: "Увімкни Ціновий Радар",
-            desc: "Задай бажаний бюджет — радар автоматично сканує пропозиції 14+ туроператорів, будує 30-денну історію цін і відстежує навіть короткі нічні падіння."
+            title: "Увімкни Ціновий Радар (до 3 разів/день)",
+            desc: "Задай бажаний бюджет — радар автоматично перевіряє пропозиції 14+ туроператорів до 3 разів на день (ранок, обід, вечір), будує 30-денну історію цін і ловить вигідні падіння."
           },
           {
             title: "Отримай сповіщення й бронюй напряму",
@@ -1874,6 +2232,21 @@
         honestTitle: "Чесна модель",
         honestPill: "0% націнки",
         honestBody: "TourDrop — це не турагенція, ми не додаємо жодного злотого до ціни туроператора (включно з обов'язковими зборами TFG/TFP). Ви бронюєте напряму на офіційному сайті, а сервіс залишається безкоштовним завдяки партнерським програмам.",
+        advisoryUi: {
+          title: "Перед вильотом: віза та страхування",
+          sub: "Швидкий довідник для 23 курортних напрямків — правила в'їзду та орієнтовний бюджет полісу в Польщі.",
+          citLabel: "Громадянство мандрівника",
+          citEu: "🇪🇺 Громадянин ЄС",
+          citUa: "🇺🇦 Громадянин України",
+          citOther: "🌍 Інше (поза ЄС)",
+          countryLabel: "Країна призначення (23 напрямки)",
+          daysLabel: "Тривалість туру",
+          daysSuffix: "дн.",
+          visaCardTitle: "Віза та правила в'їзду",
+          insCardTitle: "Страхування подорожі",
+          providersLabel: "Ліцензовані страховики та порівняння у Польщі (довідково)",
+          partnerBtn: "Порівняти страхування"
+        },
         channelsTitle: "Усі наші канали та соцмережі",
         channelsSub: "Публікуємо найкращі знахідки 3 рази на тиждень — вівторок, п'ятниця та неділя (+ термінові обвали цін).",
         channels: {
@@ -1895,6 +2268,10 @@
           {
             q: "Чи можна забронювати тур напряму в TourDrop?",
             a: "Ні, TourDrop — це незалежний ціновий радар, а не турагенція. Після вибору туру ви переходите напряму на офіційний сайт туроператора або партнера для безпечного бронювання."
+          },
+          {
+            q: "Як часто перевіряються радари та дзвіночок 🔔 в «Улюбленому» ❤️?",
+            a: "Цінові радари автоматично перевіряють актуальність пропозицій до 3 разів на день (ранок, обід, вечір). А для готелів, доданих в «Улюблене» ❤️, можна увімкнути дзвіночок 🔔 моніторингу — сповіщення прийде автоматично, щойно обраний готель подешевшає."
           },
           {
             q: "Які туроператори та аеропорти Польщі підтримуються?",
@@ -1960,12 +2337,12 @@
         stepsSub: "Von den persönlichen Filtern bis zur direkten Buchung beim Veranstalter.",
         steps: [
           {
-            title: "Filter & «Favoriten» einrichten",
-            desc: "Wählen Sie aus 13 polnischen Abflughäfen, der Reisegruppe (Paare sowie Familien mit Kindern 2+1 / 2+2), Verpflegung All Inclusive und speichern Sie interessante Resorts und Hotels in den «Favoriten» für schnellen Zugriff."
+            title: "Filter & «Favoriten» ❤️ einrichten",
+            desc: "Wählen Sie aus 13 polnischen Abflughäfen, der Reisegruppe (Paare sowie Familien mit Kindern 2+1 / 2+2), Verpflegung All Inclusive und speichern Sie Hotels in den «Favoriten» ❤️ mit der Glocke 🔔, um bei Preissenkungen sofort alarmiert zu werden."
           },
           {
-            title: "Preis-Radar aktivieren",
-            desc: "Legen Sie Ihr Wunschbudget fest — der Radar scannt automatisch Angebote von 14+ Veranstaltern, erstellt eine 30-Tage-Preishistorie und erkennt selbst kurze nächtliche Preisstürze."
+            title: "Preis-Radar starten (bis zu 3x täglich)",
+            desc: "Legen Sie Ihr Wunschbudget fest — der Radar prüft Angebote von 14+ Veranstaltern automatisch bis zu 3-mal täglich (morgens, mittags, abends), erstellt eine 30-Tage-Historie und erkennt echte Preisstürze."
           },
           {
             title: "Alarm erhalten & direkt buchen",
@@ -1975,6 +2352,21 @@
         honestTitle: "Faires Modell",
         honestPill: "0% Aufschlag",
         honestBody: "TourDrop ist kein Reisebüro — wir schlagen keinen einzigen Złoty auf den Preis des Reiseveranstalters auf (inklusive gesetzlicher TFG/TFP-Gebühren). Sie buchen direkt auf der offiziellen Website, während der Dienst durch Partnerprogramme kostenlos bleibt.",
+        advisoryUi: {
+          title: "Vor Abflug: Visum & Versicherung",
+          sub: "Kompakter Ratgeber für 23 Urlaubsländer — Einreiseregeln und Richtwert für eine Zusatzpolice in Polen.",
+          citLabel: "Staatsangehörigkeit",
+          citEu: "🇪🇺 EU-Bürger",
+          citUa: "🇺🇦 Ukraine",
+          citOther: "🌍 Andere (Nicht-EU)",
+          countryLabel: "Reiseziel (23 Länder)",
+          daysLabel: "Reisedauer",
+          daysSuffix: "Tage",
+          visaCardTitle: "Visum & Einreisebestimmungen",
+          insCardTitle: "Reiseversicherung",
+          providersLabel: "Lizenzierte Versicherer & Vergleiche in Polen (Orientierung)",
+          partnerBtn: "Versicherungen vergleichen"
+        },
         channelsTitle: "Alle unsere Kanäle & Netzwerke",
         channelsSub: "Wir posten die besten Funde 3-mal pro Woche — dienstags, freitags und sonntags (+ akute Preisstürze).",
         channels: {
@@ -1996,6 +2388,10 @@
           {
             q: "Kann man eine Reise direkt bei TourDrop buchen?",
             a: "Nein, TourDrop ist ein unabhängiger Preisradar und kein Reisebüro. Nach Auswahl des Angebots wechseln Sie direkt zur offiziellen Website des Reiseveranstalters oder Partners, um sicher zu buchen."
+          },
+          {
+            q: "Wie oft prüfen Preisradare und die Glocke 🔔 in den «Favoriten» ❤️?",
+            a: "Die Preisradare scannen Angebote automatisch bis zu 3-mal täglich (morgens, mittags, abends). Für gespeicherte Hotels in den «Favoriten» ❤️ können Sie zusätzlich die Monitoring-Glocke 🔔 aktivieren und erhalten automatisch eine Nachricht, sobald Ihr Wunschhotel günstiger wird."
           },
           {
             q: "Welche Reiseveranstalter und polnischen Flughäfen werden unterstützt?",
@@ -2061,12 +2457,12 @@
         stepsSub: "From smart filters to direct operator booking without middleman fees.",
         steps: [
           {
-            title: "Set filters & «Favorites»",
-            desc: "Choose from 13 Polish airports, party size (couples and families with kids 2+1 / 2+2), All Inclusive board, and save standout resorts and hotels to «Favorites» for instant access."
+            title: "Set filters & «Favorites» ❤️",
+            desc: "Choose from 13 Polish airports, party size (couples and families with kids 2+1 / 2+2), All Inclusive board, and save hotels to «Favorites» ❤️ with the monitoring bell 🔔 so you are notified as soon as a chosen hotel drops in price."
           },
           {
-            title: "Turn on the Price Radar",
-            desc: "Set your target budget — the radar automatically scans 14+ tour operators, builds a 30-day price history, and catches even brief overnight price drops."
+            title: "Turn on the Price Radar (up to 3x/day)",
+            desc: "Set your target budget — the radar checks 14+ tour operators automatically up to 3 times a day (morning, afternoon, evening), builds a 30-day price history, and spots genuine price drops."
           },
           {
             title: "Get alerted & book directly",
@@ -2076,6 +2472,21 @@
         honestTitle: "Honest model",
         honestPill: "0% markup",
         honestBody: "TourDrop is not a travel agency — we never add a single PLN to the tour operator's price (including mandatory TFG/TFP fees). You book directly on the official website, and the service stays free through affiliate partnerships.",
+        advisoryUi: {
+          title: "Before Departure: Visa & Insurance",
+          sub: "Quick pre-departure guide across 23 holiday destinations — entry rules and estimated Polish travel insurance budget.",
+          citLabel: "Traveler citizenship",
+          citEu: "🇪🇺 EU Citizen",
+          citUa: "🇺🇦 Ukrainian Citizen",
+          citOther: "🌍 Other (Non-EU)",
+          countryLabel: "Destination country (23 countries)",
+          daysLabel: "Trip duration",
+          daysSuffix: "days",
+          visaCardTitle: "Visa & Entry Rules",
+          insCardTitle: "Travel Insurance",
+          providersLabel: "Licensed insurers & comparison sites in Poland (reference)",
+          partnerBtn: "Compare insurance"
+        },
         channelsTitle: "All our channels & communities",
         channelsSub: "We share top finds 3 times a week — Tuesday, Friday, and Sunday (+ urgent price crashes).",
         channels: {
@@ -2099,6 +2510,10 @@
             a: "No, TourDrop is an independent price radar, not a travel agency. Once you pick a tour, you go directly to the official tour operator or partner website to complete your booking safely."
           },
           {
+            q: "How often do Price Radars and the Favorites ❤️ bell 🔔 check prices?",
+            a: "Price radars scan tour offers automatically up to 3 times a day (morning, afternoon, and evening). In addition, for any hotel saved to «Favorites» ❤️ you can enable the monitoring bell 🔔 to receive automatic alerts whenever its price drops."
+          },
+          {
             q: "Which tour operators and Polish airports are supported?",
             a: "We compare offers from 14+ Polish tour operators (TUI, Itaka, Coral Travel, Rainbow, Exim Tours, Anex, Join UP!, and others) departing from all 13 Polish airports (WAW, WMI, RDO, KTW, KRK, WRO, GDN, POZ, RZE, SZZ, LCJ, BZG, LUZ)."
           },
@@ -2118,6 +2533,795 @@
         footDisclaimer: "TourDrop is an independent tour price monitoring service and is not affiliated with TUI, Itaka, Coral Travel, or Wakacje.pl."
       }
     };
+
+    const ADVISORY_PROVIDERS = ["Rankomat", "AXA", "Signal Iduna", "TU Europa", "Warta", "Allianz"];
+    const ADVISORY_LONG_HAUL = new Set(["uae", "zanzibar", "dominican_republic", "thailand", "maldives", "cape_verde", "oman", "mexico", "cuba"]);
+    const ADVISORY_SCHENGEN = new Set(["greece", "spain", "italy", "portugal", "croatia", "bulgaria", "malta", "cyprus"]);
+
+    const ADVISORY_COUNTRIES = [
+      { key: "egypt", names: { pl: "Egipt", uk: "Єгипет", de: "Ägypten", en: "Egypt" } },
+      { key: "turkey", names: { pl: "Turcja", uk: "Туреччина", de: "Türkei", en: "Turkey" } },
+      { key: "greece", names: { pl: "Grecja", uk: "Греція", de: "Griechenland", en: "Greece" } },
+      { key: "spain", names: { pl: "Hiszpania", uk: "Іспанія", de: "Spanien", en: "Spain" } },
+      { key: "cyprus", names: { pl: "Cypr", uk: "Кіпр", de: "Zypern", en: "Cyprus" } },
+      { key: "bulgaria", names: { pl: "Bułgaria", uk: "Болгарія", de: "Bulgarien", en: "Bulgaria" } },
+      { key: "tunisia", names: { pl: "Tunezja", uk: "Туніс", de: "Tunesien", en: "Tunisia" } },
+      { key: "albania", names: { pl: "Albania", uk: "Албанія", de: "Albanien", en: "Albania" } },
+      { key: "croatia", names: { pl: "Chorwacja", uk: "Хорватія", de: "Kroatien", en: "Croatia" } },
+      { key: "italy", names: { pl: "Włochy", uk: "Італія", de: "Italien", en: "Italy" } },
+      { key: "portugal", names: { pl: "Portugalia", uk: "Португалія", de: "Portugal", en: "Portugal" } },
+      { key: "montenegro", names: { pl: "Czarnogóra", uk: "Чорногорія", de: "Montenegro", en: "Montenegro" } },
+      { key: "malta", names: { pl: "Malta", uk: "Мальта", de: "Malta", en: "Malta" } },
+      { key: "morocco", names: { pl: "Maroko", uk: "Марокко", de: "Marokko", en: "Morocco" } },
+      { key: "uae", names: { pl: "Zjednoczone Emiraty Arabskie", uk: "ОАЕ", de: "Vereinigte Arabische Emirate", en: "UAE" } },
+      { key: "zanzibar", names: { pl: "Zanzibar", uk: "Занзібар", de: "Sansibar", en: "Zanzibar" } },
+      { key: "dominican_republic", names: { pl: "Dominikana", uk: "Домінікана", de: "Dominikanische Republik", en: "Dominican Republic" } },
+      { key: "thailand", names: { pl: "Tajlandia", uk: "Таїланд", de: "Thailand", en: "Thailand" } },
+      { key: "maldives", names: { pl: "Malediwy", uk: "Мальдіви", de: "Malediven", en: "Maldives" } },
+      { key: "cape_verde", names: { pl: "Wyspy Zielonego Przylądka", uk: "Кабо-Верде", de: "Kap Verde", en: "Cape Verde" } },
+      { key: "oman", names: { pl: "Oman", uk: "Оман", de: "Oman", en: "Oman" } },
+      { key: "mexico", names: { pl: "Meksyk", uk: "Мексика", de: "Mexiko", en: "Mexico" } },
+      { key: "cuba", names: { pl: "Kuba", uk: "Куба", de: "Kuba", en: "Cuba" } }
+    ];
+
+    const ADV_STATUS_LABELS = {
+      id_card_ok: { cls: "adv-status--ok", pl: "Dowód osobisty / paszport", uk: "ID-картка або паспорт", de: "Ausweis oder Pass", en: "ID card or passport" },
+      visa_free: { cls: "adv-status--ok", pl: "Ruch bezwizowy", uk: "Безвізовий в'їзд", de: "Visumfrei", en: "Visa-free" },
+      visa_on_arrival: { cls: "adv-status--voa", pl: "Wiza po przylocie", uk: "Віза по прильоту", de: "Visum bei Ankunft", en: "Visa on arrival" },
+      evisa: { cls: "adv-status--evisa", pl: "e-Wiza / rejestracja", uk: "e-Visa / реєстрація", de: "e-Visum / Registrierung", en: "e-Visa / registration" },
+      visa_required: { cls: "adv-status--req", pl: "Wymagana wiza", uk: "Потрібна віза", de: "Visum erforderlich", en: "Visa required" }
+    };
+
+    const ADV_PASSPORT = {
+      eu_id: {
+        pl: "Dowód osobisty lub paszport ważny przez cały okres pobytu (dotyczy również dzieci).",
+        uk: "ID-картка ЄС або паспорт, дійсний на весь час поїздки (включно з дітьми).",
+        de: "Personalausweis oder Reisepass, gültig für die gesamte Reisedauer (auch für Kinder).",
+        en: "EU national ID card or passport valid for the entire stay (including children)."
+      },
+      p3m_bio: {
+        pl: "Paszport biometryczny ważny min. 3 mies. po powrocie (+ ważna Karta Pobytu / Diia.pl przy powrocie do Polski).",
+        uk: "Біометричний паспорт (мін. 3 міс. після повернення, 90/180 дн.) або чинна Karta Pobytu / Diia.pl.",
+        de: "Biometrischer Reisepass (mind. 3 Mon. nach Ausreise, 90/180 Tage) bzw. gültige Karta Pobytu / Diia.pl.",
+        en: "Biometric passport valid >=3 months past return (90/180 rule) or valid Karta Pobytu / Diia.pl."
+      },
+      p6m: {
+        pl: "Paszport ważny min. 6 miesięcy od daty planowanego powrotu.",
+        uk: "Закордонний паспорт, дійсний щонайменше 6 місяців з дати повернення.",
+        de: "Reisepass mindestens 6 Monate über das Rückreisedatum hinaus gültig.",
+        en: "Passport valid for at least 6 months beyond your return date."
+      },
+      tr_eu: {
+        pl: "Paszport lub dowód osobisty ważny min. 150 dni (5 miesięcy) od wjazdu.",
+        uk: "Паспорт або ID-картка ЄС, дійсні мін. 150 днів (5 місяців) від дати в'їзду.",
+        de: "Reisepass oder Personalausweis mind. 150 Tage bei Einreise gültig.",
+        en: "Passport or eligible EU ID card valid at least 150 days on entry."
+      }
+    };
+
+    const ADV_INSURANCE_TEXT = {
+      basicWarning: {
+        pl: "Podstawowa polisa w cenie wycieczki ma zwykle niski limit kosztów leczenia (10 000–30 000 EUR) i często NIE obejmuje chorób przewlekłych, zdarzeń po alkoholu ani rezygnacji z wyjazdu.",
+        uk: "Базовий поліс у складі туру зазвичай має низький ліміт (10 000–30 000 € KL) і часто НЕ покриває хронічні хвороби, алкогольну клаузулу або скасування поїздки.",
+        de: "Die Basispauschalversicherung bietet oft nur niedrige Summen (10.000–30.000 €) und schließt Vorerkrankungen, Alkoholklauseln oder Reiserücktritt meist aus.",
+        en: "Basic package tour cover usually carries low medical limits (€10,000–€30,000) and typically excludes chronic conditions, alcohol clauses, and cancellation."
+      },
+      recShort: {
+        pl: "Zalecamy rozszerzoną polisę w Polsce z limitem KL min. 50 000–100 000 EUR (200 000–400 000 PLN), bagażem oraz opcją chorób przewlekłych.",
+        uk: "Рекомендуємо розширений поліс у Польщі з лімітом KL мін. 50 000–100 000 € (200 000–400 000 PLN), багажем і хронічними хворобами.",
+        de: "Empfohlen wird eine erweiterte Police in Polen mit mind. 50.000–100.000 € Heilbehandlungskosten, Gepäck- und Vorerkrankungsschutz.",
+        en: "Recommended: extended Polish travel policy with >=€50,000–€100,000 medical cover, luggage, and chronic condition add-on."
+      },
+      recLong: {
+        pl: "Dla dalekich kierunków zalecamy rozszerzoną polisę w Polsce z limitem KL min. 100 000–150 000 EUR (500 000+ PLN), OC i NNW.",
+        uk: "Для дальньої екзотики рекомендуємо розширений поліс у Польщі з лімітом KL мін. 100 000–150 000 € (500 000+ PLN), OC та NNW.",
+        de: "Für Fernreisen empfehlen wir eine erweiterte Police in Polen mit mind. 100.000–150.000 € Heilbehandlung (500.000+ PLN), Haftpflicht & Unfallschutz.",
+        en: "For long-haul trips, choose extended Polish cover with >=€100,000–€150,000 (500,000+ PLN) medical cover plus personal liability."
+      },
+      costTpl: {
+        pl: (d, mn, mx, p1, p2) => `Orientacyjny koszt w Polsce za ${d} dni: ~${mn}–${mx} PLN / os. (${p1}–${p2} PLN/dzień)`,
+        uk: (d, mn, mx, p1, p2) => `Орієнтовний бюджет у Польщі на ${d} дн.: ~${mn}–${mx} PLN / ос. (${p1}–${p2} PLN/день)`,
+        de: (d, mn, mx, p1, p2) => `Richtwert in Polen für ${d} Tage: ca. ${mn}–${mx} PLN / Pers. (${p1}–${p2} PLN/Tag)`,
+        en: (d, mn, mx, p1, p2) => `Estimated Polish policy cost for ${d} days: ~${mn}–${mx} PLN / pers. (${p1}–${p2} PLN/day)`
+      },
+      disclaimer: {
+        pl: "Informacja ma charakter poglądowy. Przepisy wizowe i wjazdowe mogą ulec zmianie — przed podróżą zawsze zweryfikuj aktualne wymogi na stronach rządowych (gov.pl / MSZ) oraz u organizatora.",
+        uk: "Інформація має довідковий характер. Візові та прикордонні правила можуть змінюватися — перед вильотом обов'язково перевірте актуальні вимоги на офіційних ресурсах МЗС та у туроператора.",
+        de: "Diese Angaben dienen nur zur Orientierung. Einreise- und Visabestimmungen können sich kurzfristig ändern — prüfe vor Abflug stets die offiziellen Hinweise und die des Veranstalters.",
+        en: "For informational purposes only. Visa and entry rules can change on short notice — always verify official government requirements and carrier rules before departure."
+      }
+    };
+
+    function getVisaAdvisory(countryKey, cit, lang) {
+      const L = (map) => map[lang] || map.en;
+      if (ADVISORY_SCHENGEN.has(countryKey)) {
+        if (cit === "eu") {
+          return {
+            status: "id_card_ok",
+            headline: L({ pl: "Wjazd na dowód osobisty lub paszport", uk: "В'їзд за ID-карткою ЄС або паспортом", de: "Einreise mit Ausweis oder Reisepass", en: "ID card or passport accepted" }),
+            summary: L({
+              pl: "Dla obywateli UE/Polski wiza nie jest potrzebna — wystarczy ważny dowód osobisty lub paszport.",
+              uk: "Для громадян ЄС віза не потрібна — достатньо дійсної ID-картки (dowód osobisty) або паспорта.",
+              de: "Für EU-Bürger ist kein Visum nötig — ein gültiger Personalausweis oder Reisepass genügt.",
+              en: "Visa-free for EU citizens — a valid national ID card or passport is sufficient."
+            }),
+            passport: L(ADV_PASSPORT.eu_id),
+            highlights: [L({
+              pl: "Warto zabrać bezpłatną kartę EKUZ jako uzupełnienie polisy turystycznej.",
+              uk: "Візьміть картку EKUZ/EHIC як доповнення до туристичного полісу.",
+              de: "EHIC/EKUZ-Karte als Ergänzung zur Reiseversicherung mitnehmen.",
+              en: "Carry an EHIC/EKUZ card if eligible alongside your travel insurance."
+            })],
+            fee: null
+          };
+        }
+        if (cit === "ua") {
+          return {
+            status: "visa_free",
+            headline: L({ pl: "Ruch bezwizowy (90/180) / Karta Pobytu", uk: "Безвізовий в'їзд (90/180) / Karta Pobytu", de: "Visumfrei (90/180) / Karta Pobytu", en: "Visa-free (90/180) / Karta Pobytu" }),
+            summary: L({
+              pl: "Dla obywateli Ukrainy obowiązuje ruch bezwizowy (90/180 dni) z paszportem biometrycznym albo podróż na podstawie ważnej Karty Pobytu / Diia.pl.",
+              uk: "Для громадян України діє безвіз (до 90/180 днів за біометричним паспортом) або поїздка з чинною Karta Pobytu / Diia.pl.",
+              de: "Für ukrainische Staatsangehörige visumfrei (90/180 Tage mit biometrischem Pass) oder mit gültiger Karta Pobytu / Diia.pl.",
+              en: "Visa-free for Ukrainian citizens (90/180 days with biometric passport) or travel with valid Karta Pobytu / Diia.pl."
+            }),
+            passport: L(ADV_PASSPORT.p3m_bio),
+            highlights: [L({
+              pl: "Przy powrocie do Polski miej przy sobie ważną Kartę Pobytu lub aktywny dokument Diia.pl w mObywatelu.",
+              uk: "Для повернення до Польщі майте при собі чинну Karta Pobytu або актуальний документ Diia.pl.",
+              de: "Für die Rückkehr nach Polen Karta Pobytu oder aktives Diia.pl mitführen.",
+              en: "Carry valid Karta Pobytu or active Diia.pl for smooth re-entry into Poland."
+            })],
+            fee: null
+          };
+        }
+        const cyprusNote = countryKey === "cyprus"
+          ? L({
+              pl: "Cypr nie należy w pełni do strefy Schengen — osobno sprawdź uznawanie polskiej wizy krajowej lub Karty Pobytu.",
+              uk: "Кіпр не входить до Шенгену — для окремих паспортів перевіряйте визнання візи або Karta Pobytu перед бронюванням.",
+              de: "Zypern liegt außerhalb des Schengen-Raums — Anerkennung nationaler Aufenthaltstitel vorab prüfen.",
+              en: "Cyprus is outside Schengen — verify acceptance of national residence permits before booking."
+            })
+          : L({
+              pl: "Zweryfikuj liczbę wykorzystanych dni w strefie Schengen w ciągu ostatnich 180 dni.",
+              uk: "Перевірте кількість використаних днів у Шенгенській зоні за останні 180 днів.",
+              de: "Verbleibende Aufenthaltstage im Schengen-Raum (90/180-Regel) prüfen.",
+              en: "Verify your remaining allowance under the 90/180 Schengen rule."
+            });
+        return {
+          status: "visa_required",
+          headline: L({ pl: "Wymagana wiza Schengen lub Karta Pobytu", uk: "Потрібна віза Шенген або Karta Pobytu", de: "Schengen-Visum oder Karta Pobytu nötig", en: "Schengen visa or Karta Pobytu required" }),
+          summary: L({
+            pl: "Wymagana ważna wiza Schengen / krajowa lub polska Karta Pobytu uprawniająca do podróży po strefie Schengen.",
+            uk: "Потрібна чинна шенгенська/національна віза або дійсна польська Karta Pobytu.",
+            de: "Gültiges Schengen-/Nationalvisum oder polnische Karta Pobytu erforderlich (je nach Pass).",
+            en: "Valid Schengen/national visa or Polish Karta Pobytu required unless visa-exempt."
+          }),
+          passport: L(ADV_PASSPORT.p3m_bio),
+          highlights: [cyprusNote],
+          fee: null
+        };
+      }
+
+      if (countryKey === "egypt") {
+        return {
+          status: "visa_on_arrival",
+          headline: L({
+            pl: "Wiza ~$25 (Hurghada / Marsa Alam) lub bezpłatny Sinai Only (Sharm)",
+            uk: "Віза ~$25 (Хургада / Марса-Алам) або безкоштовний штамп Sinai Only (Шарм)",
+            de: "Visum ~25 USD (Hurghada / Marsa Alam) oder kostenlos Sinai Only (Sharm)",
+            en: "~$25 visa (Hurghada / Marsa Alam) or free Sinai Only stamp (Sharm)"
+          }),
+          summary: L({
+            pl: "W Hurghadzie i Marsa Alam wymagana jest wiza po przylocie (~25 USD / ok. 100 PLN) w okienku bankowym na lotnisku lub e-Wiza. Lecąc do Sharm el Sheikh na max 15 dni bez wyjazdu poza Synaj, poproś na granicy o bezpłatny stempel «Sinai Only».",
+            uk: "У Хургаді та Марса-Аламі потрібна віза по прильоту (~$25 / ~100 PLN) у банківському вікні аеропорту або e-Visa. У Шарм-ель-Шейху до 15 днів діє безкоштовний штамп «Sinai Only» (якщо не їдете на екскурсії до Каїра/Луксора за межі Синаю).",
+            de: "In Hurghada und Marsa Alam ist ein Visum bei Ankunft (~25 USD / ca. 100 PLN) am Bankschalter oder als e-Visum nötig. In Sharm el-Sheikh gilt bis 15 Tage der kostenlose «Sinai Only»-Stempel (ohne Festlandausflüge).",
+            en: "Hurghada & Marsa Alam require a ~$25 (~100 PLN) visa on arrival at the airport bank counter or e-Visa. In Sharm el Sheikh, stays <=15 days within Sinai qualify for a free 'Sinai Only' stamp."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [
+            L({
+              pl: "Hurghada / Marsa Alam: kup naklejkę za 25 USD w oficjalnym okienku bankowym przed odprawą (stanowiska biur pobierają prowizję 27–30 USD).",
+              uk: "Хургада / Марса-Алам: купуйте візу саме в банківському вікні ($25) перед паспортним контролем — на стійках туроператорів часто дорожче ($27–30).",
+              de: "Hurghada / Marsa Alam: Visamarke direkt am Bankschalter für 25 USD kaufen (Veranstalterschalter oft 27–30 USD).",
+              en: "Hurghada / Marsa Alam: buy the $25 sticker at the official airport bank kiosk rather than tour-rep desks ($27–$30)."
+            }),
+            L({
+              pl: "Sharm el Sheikh: wpisz na karcie migracyjnej «Sinai Only» (0 USD do 15 dni); dla wycieczek do Kairu/Luksoru wykup pełną wizę 25 USD.",
+              uk: "Шарм-ель-Шейх: зазначте у картці «Sinai Only» (0$ до 15 днів); для поїздок до Каїра чи Луксора візьміть повну візу за $25.",
+              de: "Sharm el-Sheikh: «Sinai Only» auf der Einreisekarte vermerken (0 USD bis 15 Tage); für Kairo/Luxor 25-USD-Visum kaufen.",
+              en: "Sharm el Sheikh: state 'Sinai Only' ($0 up to 15 days within Sinai); for Cairo/Luxor trips, get the $25 visa stamp."
+            })
+          ],
+          fee: L({
+            pl: "~25 USD (~100 PLN) lub 0 USD (Sinai Only <=15 dni)",
+            uk: "~$25 (~100 PLN) або 0$ (Sinai Only <=15 дн.)",
+            de: "ca. 25 USD (~100 PLN) oder 0 USD (Sinai Only <=15 T.)",
+            en: "~$25 (~100 PLN) or $0 (Sinai Only <=15d)"
+          })
+        };
+      }
+
+      if (countryKey === "turkey") {
+        if (cit === "eu") {
+          return {
+            status: "id_card_ok",
+            headline: L(ADV_STATUS_LABELS.id_card_ok),
+            summary: L({
+              pl: "Obywatele Polski wjeżdżają bez wizy do 90 dni na paszport lub dowód osobisty; pozostali obywatele UE głównie bezwizowo (sprawdź akceptację dowodu).",
+              uk: "Громадяни Польщі в'їжджають без візи (до 90 днів) за паспортом або dowód osobisty; інші громадяни ЄС — переважно безвіз.",
+              de: "EU-Bürger reisen meist visumfrei bis 90 Tage ein (Polen und Deutsche auch mit Personalausweis).",
+              en: "Visa-free up to 90 days for most EU citizens (Polish and German ID cards accepted)."
+            }),
+            passport: L(ADV_PASSPORT.tr_eu),
+            highlights: [],
+            fee: null
+          };
+        }
+        if (cit === "ua") {
+          return {
+            status: "visa_free",
+            headline: L(ADV_STATUS_LABELS.visa_free),
+            summary: L({
+              pl: "Dla obywateli Ukrainy wjazd do Turcji jest bezwizowy do 90 dni w okresie 180 dni.",
+              uk: "Для громадян України в'їзд до Туреччини безвізовий до 90 днів протягом 180 днів.",
+              de: "Für ukrainische Staatsangehörige visumfreie Einreise bis 90 Tage pro 180 Tage.",
+              en: "Visa-free up to 90 days per 180-day period for Ukrainian passport holders."
+            }),
+            passport: L(ADV_PASSPORT.p6m),
+            highlights: [],
+            fee: null
+          };
+        }
+        return {
+          status: "evisa",
+          headline: L(ADV_STATUS_LABELS.evisa),
+          summary: L({
+            pl: "W zależności od paszportu może być wymagana turecka e-Wiza przed podróżą (sprawdź evisa.gov.tr).",
+            uk: "Залежно від громадянства може знадобитися турецька e-Visa перед вильотом (перевірте evisa.gov.tr).",
+            de: "Je nach Pass ist ggf. vorab ein türkisches e-Visum nötig (evisa.gov.tr prüfen).",
+            en: "Depending on nationality, a Turkish e-Visa may be required before departure (check evisa.gov.tr)."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [],
+          fee: null
+        };
+      }
+
+      if (countryKey === "albania" || countryKey === "montenegro") {
+        if (cit === "eu") {
+          return {
+            status: "id_card_ok",
+            headline: L(ADV_STATUS_LABELS.id_card_ok),
+            summary: L({
+              pl: "Wjazd bezwizowy dla obywateli UE do 90 dni (dozwolony na ważny dowód osobisty; w Czarnogórze na dowód do 30 dni).",
+              uk: "Безвізовий в'їзд для громадян ЄС (Албанія — до 90 днів, Чорногорія — до 30 днів за ID-карткою / 90 за паспортом).",
+              de: "Visumfrei für EU-Bürger (Personalausweis: Albanien bis 90 Tage, Montenegro bis 30 Tage / 90 mit Pass).",
+              en: "Visa-free for EU citizens (ID card accepted: 90d in Albania, 30d in Montenegro / 90d on passport)."
+            }),
+            passport: L(ADV_PASSPORT.p3m_bio),
+            highlights: [],
+            fee: null
+          };
+        }
+        if (cit === "ua") {
+          return {
+            status: "visa_free",
+            headline: L(ADV_STATUS_LABELS.visa_free),
+            summary: L({
+              pl: "Dla obywateli Ukrainy wjazd bezwizowy do 90 dni na podstawie ważnego paszportu.",
+              uk: "Для громадян України діє безвізовий в'їзд до 90 днів за чинним закордонним паспортом.",
+              de: "Für ukrainische Staatsangehörige visumfrei bis 90 Tage mit gültigem Reisepass.",
+              en: "Visa-free up to 90 days for Ukrainian citizens holding a valid passport."
+            }),
+            passport: L(ADV_PASSPORT.p3m_bio),
+            highlights: [L({
+              pl: "Kraj poza strefą Schengen — pamiętaj o dokumentach (Karta Pobytu / Diia.pl / dni bezwizowe) przy powrocie do Polski.",
+              uk: "Країна поза Шенгеном — перевірте документи для повернення до Польщі (Karta Pobytu або Diia.pl).",
+              de: "Nicht-Schengen-Land — gültige Rückkehrdokumente für Polen prüfen (Karta Pobytu / Diia.pl).",
+              en: "Non-Schengen country — verify re-entry documents for Poland (Karta Pobytu / Diia.pl)."
+            })],
+            fee: null
+          };
+        }
+        return {
+          status: "visa_required",
+          headline: L(ADV_STATUS_LABELS.visa_required),
+          summary: L({
+            pl: "Sprawdź obowiązek wizowy dla swojego paszportu (ważna wiza wielokrotna Schengen lub polska Karta Pobytu często zwalnia z wizy).",
+            uk: "Перевірте візові вимоги для вашого паспорта (багаторазова шенгенська віза або Karta Pobytu часто звільняють від візи).",
+            de: "Visumpflicht prüfen (oft befreit mit gültigem Schengen-Mehrfachvisum oder polnischer Karta Pobytu).",
+            en: "Check visa rules for your passport (a multi-entry Schengen visa often exempts you)."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [],
+          fee: null
+        };
+      }
+
+      if (countryKey === "tunisia") {
+        if (cit === "eu") {
+          return {
+            status: "visa_free",
+            headline: L(ADV_STATUS_LABELS.visa_free),
+            summary: L({
+              pl: "Dla obywateli UE wjazd bezwizowy do 90 dni. Uwaga: wymagany jest paszport (dowód osobisty NIE wystarcza!).",
+              uk: "Для громадян ЄС — безвіз до 90 днів. Важливо: потрібен закордонний паспорт (ID-картка НЕ підходить!).",
+              de: "Für EU-Bürger visumfrei bis 90 Tage. Wichtig: Reisepass erforderlich (Personalausweis reicht NICHT!).",
+              en: "Visa-free up to 90 days for EU citizens. Important: passport required (national ID card is NOT accepted!)."
+            }),
+            passport: L(ADV_PASSPORT.p6m),
+            highlights: [],
+            fee: null
+          };
+        }
+        if (cit === "ua") {
+          return {
+            status: "visa_free",
+            headline: L(ADV_STATUS_LABELS.visa_free),
+            summary: L({
+              pl: "W zorganizowanych wyjazdach czarterowych (z voucherem hotelowym i biletem powrotnym) wjazd dla obywateli Ukrainy jest zazwyczaj bezwizowy.",
+              uk: "Для громадян України у пакетних чартерних турах (за наявності ваучера готелю та зворотного квитка) діє безвіз; для самостійних поїздок може знадобитися віза.",
+              de: "Für ukrainische Staatsangehörige bei Pauschalreisen mit Hotelvoucher und Rückflug meist visumfrei.",
+              en: "Ukrainian citizens on organized package tours with hotel voucher and return flight generally enter visa-free."
+            }),
+            passport: L(ADV_PASSPORT.p6m),
+            highlights: [L({
+              pl: "Miej wydrukowany voucher hotelowy i bilet powrotny.",
+              uk: "Майте при собі роздрукований ваучер на готель і зворотний авіаквиток.",
+              de: "Gedruckten Hotelvoucher und Rückflugticket mitführen.",
+              en: "Carry a printed hotel voucher and confirmed return flight ticket."
+            })],
+            fee: null
+          };
+        }
+        return {
+          status: "visa_required",
+          headline: L(ADV_STATUS_LABELS.visa_required),
+          summary: L({
+            pl: "Wymagana wiza konsularna przed wylotem (sprawdź listę zwolnień w ambasadzie Tunezji).",
+            uk: "Потрібна віза, оформлена заздалегідь у консульстві Тунісу.",
+            de: "Vor Abreise ist ein Visum bei der tunesischen Botschaft erforderlich.",
+            en: "Consular visa before departure is generally required unless visa-exempt."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [],
+          fee: null
+        };
+      }
+
+      if (countryKey === "morocco") {
+        if (cit === "eu") {
+          return {
+            status: "visa_free",
+            headline: L(ADV_STATUS_LABELS.visa_free),
+            summary: L({
+              pl: "Dla obywateli UE wjazd bezwizowy do 90 dni wyłącznie na podstawie ważnego paszportu.",
+              uk: "Для громадян ЄС — безвізовий в'їзд до 90 днів виключно за закордонним паспортом.",
+              de: "Für EU-Bürger visumfrei bis 90 Tage — gültiger Reisepass erforderlich.",
+              en: "Visa-free up to 90 days for EU citizens; valid passport required (ID cards not accepted)."
+            }),
+            passport: L(ADV_PASSPORT.p6m),
+            highlights: [],
+            fee: null
+          };
+        }
+        return {
+          status: "visa_required",
+          headline: L(ADV_STATUS_LABELS.visa_required),
+          summary: L({
+            pl: cit === "ua"
+              ? "Obywatele Ukrainy potrzebują wizy do Maroka przed wylotem (ambasada lub e-Wiza AEVM na acces-maroc.ma przy odpowiednich wizach/kartach pobytu)."
+              : "Sprawdź obowiązek wizowy lub dostępność marokańskiej e-Wizy na portalu acces-maroc.ma.",
+            uk: cit === "ua"
+              ? "Громадянам України потрібна віза до Марокко заздалегідь (посольство або e-Visa AEVM на acces-maroc.ma для власників окремих віз/ВНП ЄС)."
+              : "Перевірте необхідність візи або право на e-Visa на офіційному порталі acces-maroc.ma.",
+            de: "Vor Abflug Visumpflicht bzw. e-Visum-Berechtigung (acces-maroc.ma) prüfen.",
+            en: "Moroccan visa or qualifying e-Visa via acces-maroc.ma required before travel."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [],
+          fee: null
+        };
+      }
+
+      if (countryKey === "uae") {
+        if (cit === "eu" || cit === "ua") {
+          return {
+            status: "visa_free",
+            headline: L(ADV_STATUS_LABELS.visa_free),
+            summary: L({
+              pl: "Bezpłatna wiza / stempel na granicy dla obywateli UE (do 90 dni) i Ukrainy (do 30 dni).",
+              uk: "Безкоштовний штамп/віза на кордоні для громадян ЄС (до 90 днів) та України (до 30 днів).",
+              de: "Kostenloses Visum/Stempel bei Einreise für EU-Bürger (bis 90 Tage) und Ukrainer (bis 30 Tage).",
+              en: "Free visa/entry stamp on arrival for EU citizens (up to 90 days) and Ukrainian citizens (up to 30 days)."
+            }),
+            passport: L(ADV_PASSPORT.p6m),
+            highlights: [L({
+              pl: "Paszporty tymczasowe nie są akceptowane przy wjeździe do ZEA.",
+              uk: "Тимчасові/небіометричні паспорти часто не приймаються при в'їзді до ОАЕ.",
+              de: "Vorläufige Reisepässe werden für die VAE-Einreise in der Regel nicht akzeptiert.",
+              en: "Temporary/emergency passports are generally not accepted for UAE entry."
+            })],
+            fee: null
+          };
+        }
+        return {
+          status: "evisa",
+          headline: L(ADV_STATUS_LABELS.evisa),
+          summary: L({
+            pl: "Sprawdź przed podróżą, czy Twój paszport uprawnia do stempla na lotnisku, czy wymaga e-Wizy ZEA.",
+            uk: "Перевірте заздалегідь, чи дає ваш паспорт право на візу по прильоту чи потрібна e-Visa ОАЕ.",
+            de: "Vor Reiseantritt prüfen, ob VOA gilt oder ein VAE-e-Visum nötig ist.",
+            en: "Verify beforehand whether your nationality gets VOA or needs a UAE e-Visa."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [],
+          fee: null
+        };
+      }
+
+      if (countryKey === "oman") {
+        if (cit === "eu" || cit === "ua") {
+          return {
+            status: "visa_free",
+            headline: L(ADV_STATUS_LABELS.visa_free),
+            summary: L({
+              pl: "Wjazd bezwizowy do Omanu na pobyty turystyczne do 14 dni (powyżej 14 dni wymagana e-Wiza 26B).",
+              uk: "Безвізовий в'їзд до Оману для туристичних поїздок до 14 днів (понад 14 днів потрібна e-Visa 26B).",
+              de: "Visumfreie Einreise nach Oman bis 14 Tage (ab 15 Tagen e-Visum 26B erforderlich).",
+              en: "Visa-free entry to Oman up to 14 days (stays >14 days require e-Visa 26B)."
+            }),
+            passport: L(ADV_PASSPORT.p6m),
+            highlights: [L({
+              pl: "Wymagana rezerwacja hotelu, bilet powrotny oraz polisa ubezpieczeniowa.",
+              uk: "Потрібні бронювання готелю, зворотний квиток та поліс медичного страхування.",
+              de: "Hotelbuchung, Rückflugticket und Krankenversicherung erforderlich.",
+              en: "Confirmed hotel booking, return ticket, and travel medical insurance required."
+            })],
+            fee: null
+          };
+        }
+        return {
+          status: "evisa",
+          headline: L(ADV_STATUS_LABELS.evisa),
+          summary: L({
+            pl: "Sprawdź wymogi e-Wizy Omanu na oficjalnym portalu evisa.rop.gov.om.",
+            uk: "Перевірте вимоги e-Visa на офіційному порталі evisa.rop.gov.om.",
+            de: "e-Visum-Anforderungen auf evisa.rop.gov.om vor Abreise prüfen.",
+            en: "Check e-Visa requirements on evisa.rop.gov.om before travel."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [],
+          fee: null
+        };
+      }
+
+      if (countryKey === "zanzibar") {
+        return {
+          status: "visa_on_arrival",
+          headline: L(ADV_STATUS_LABELS.visa_on_arrival),
+          summary: L({
+            pl: "Wymagana wiza turystyczna Tanzanii (~50 USD po przylocie lub e-Wiza) ORAZ obowiązkowe lokalne ubezpieczenie Zanzibaru (~44 USD/os.).",
+            uk: "Потрібна туристична віза Танзанії (~$50 по прильоту або e-Visa) ТА обов'язкове місцеве страхування Занзібару (~$44/ос.).",
+            de: "Tansania-Visum (~50 USD VOA oder e-Visum) UND verpflichtende lokale Sansibar-Einreiseversicherung (~44 USD/Pers.) nötig.",
+            en: "Tanzania tourist visa (~$50 VOA or e-Visa) AND mandatory local Zanzibar inbound insurance (~$44/person) are both required."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [L({
+            pl: "Obowiązkowe ubezpieczenie (~44 USD) kupuje się na visitzanzibar.go.tz niezależnie od posiadanej polisy z Polski.",
+            uk: "Обов'язковий місцевий поліс (~$44) потрібно купити на visitzanzibar.go.tz незалежно від вашої звичайної страховки!",
+            de: "Die lokale Pflichtversicherung (~44 USD) über visitzanzibar.go.tz muss zusätzlich zur privaten Auslandspolice abgeschlossen werden!",
+            en: "The ~$44 Zanzibar Insurance Corporation policy on visitzanzibar.go.tz is mandatory regardless of existing insurance."
+          })],
+          fee: L({ pl: "Wiza ~50 USD + lok. ubezp. ~44 USD", uk: "Віза ~$50 + місц. страховка ~$44", de: "Visum ~50 USD + Pflichtvers. ~44 USD", en: "Visa ~$50 + local cover ~$44" })
+        };
+      }
+
+      if (countryKey === "cape_verde") {
+        if (cit === "eu") {
+          return {
+            status: "visa_free",
+            headline: L(ADV_STATUS_LABELS.visa_free),
+            summary: L({
+              pl: "Obywatele UE są zwolnieni z wizy na pobyty do 30 dni, ale muszą opłacić podatek lotniskowy TSA (rejestracja EASE ok. 31 EUR).",
+              uk: "Громадяни ЄС звільнені від візи до 30 днів, але оплачують аеропортовий збір TSA / реєстрацію EASE (~31 EUR).",
+              de: "EU-Bürger sind bis 30 Tage visumfrei, müssen aber die EASE-Registrierung / TSA-Steuer (~31 EUR) zahlen.",
+              en: "EU citizens are visa-exempt up to 30 days, but must pay the ~31 EUR TSA airport tax via EASE."
+            }),
+            passport: L(ADV_PASSPORT.p6m),
+            highlights: [],
+            fee: L({ pl: "EASE / TSA ~31 EUR", uk: "Реєстрація EASE / збір TSA ~31 EUR", de: "EASE / TSA ca. 31 EUR", en: "EASE / TSA fee ~31 EUR" })
+          };
+        }
+        return {
+          status: "evisa",
+          headline: L(ADV_STATUS_LABELS.evisa),
+          summary: L({
+            pl: "Wymagana rejestracja EASE / wiza na przylocie lub w konsulacie oraz opłata TSA (~31 EUR) — potwierdź tryb wizowy przed wyjazdem.",
+            uk: "Потрібна онлайн-реєстрація EASE / віза по прильоту або в консульстві та сплата збору TSA (~31 EUR).",
+            de: "EASE-Vorregistrierung / Visum (vorab oder VOA je nach Pass) plus TSA-Gebühr (~31 EUR).",
+            en: "EASE pre-registration / visa plus ~31 EUR TSA airport fee required."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [],
+          fee: L({ pl: "TSA ~31 EUR + ew. wiza", uk: "TSA ~31 EUR + візовий збір", de: "TSA ~31 EUR + ggf. Visum", en: "TSA ~31 EUR + visa fee if applicable" })
+        };
+      }
+
+      if (countryKey === "mexico") {
+        if (cit === "eu") {
+          return {
+            status: "visa_free",
+            headline: L(ADV_STATUS_LABELS.visa_free),
+            summary: L({
+              pl: "Obywatele UE podróżują do Meksyku bez wizy do 180 dni (wymagany paszport, bilet powrotny i rezerwacja hotelu).",
+              uk: "Громадяни ЄС подорожують до Мексики без візи до 180 днів (паспорт, зворотний квиток і бронь готелю).",
+              de: "EU-Bürger reisen visumfrei bis 180 Tage nach Mexiko (Pass, Rückflug und Hotelbuchung nötig).",
+              en: "EU citizens travel visa-free up to 180 days to Mexico (passport, return ticket, and hotel booking required)."
+            }),
+            passport: L(ADV_PASSPORT.p6m),
+            highlights: [L({
+              pl: "W regionie Cancun / Riviera Maya (Quintana Roo) obowiązuje lokalny podatek Visitax (~11–18 USD).",
+              uk: "У штаті Кінтана-Роо (Канкун / Рів'єра-Мая) діє місцевий податок Visitax.",
+              de: "In Quintana Roo (Cancún / Riviera Maya) fällt die lokale Visitax-Touristensteuer an.",
+              en: "Quintana Roo (Cancun / Riviera Maya) charges a local Visitax tourist fee."
+            })],
+            fee: null
+          };
+        }
+        if (cit === "ua") {
+          return {
+            status: "evisa",
+            headline: L(ADV_STATUS_LABELS.evisa),
+            summary: L({
+              pl: "Obywatele Ukrainy potrzebują bezpłatnej elektronicznej autoryzacji SAE (lub ważnej wizy wielokrotnej USA/Kanady/Schengen/UK). Upewnij się, że linia czarterowa obsługuje SAE!",
+              uk: "Для громадян України потрібна безкоштовна електронна авторизація SAE перед вильотом (або чинна багаторазова віза США/Шенген/UK). Уточніть у туроператора, чи перевізник підключений до SAE!",
+              de: "Ukrainische Staatsangehörige benötigen die kostenlose elektronische SAE-Genehmigung (oder ein gültiges Mehrfachvisum für USA/UK/Schengen). Airline vorher prüfen!",
+              en: "Ukrainian citizens need free SAE online authorization before flying (or a valid multi-entry US/Schengen/UK visa). Verify charter airline participation!"
+            }),
+            passport: L(ADV_PASSPORT.p6m),
+            highlights: [L({
+              pl: "SAE jest bezpłatne i ważne 30 dni na 1 przylot — wydrukuj potwierdzenie PDF.",
+              uk: "SAE безкоштовна і чинна 30 днів для 1 в'їзду — обов'язково роздрукуйте PDF.",
+              de: "SAE ist kostenlos und 30 Tage gültig (PDF-Ausdruck mitführen).",
+              en: "SAE is free and valid 30 days for a single air entry (bring printed PDF)."
+            })],
+            fee: L({ pl: "0 PLN (bezpłatne SAE)", uk: "0 PLN (безкоштовна SAE)", de: "0 PLN (kostenlose SAE)", en: "0 PLN (free SAE)" })
+          };
+        }
+        return {
+          status: "visa_required",
+          headline: L(ADV_STATUS_LABELS.visa_required),
+          summary: L({
+            pl: "Wymagana wiza meksykańska przed podróżą (wyjątek: ważna wiza wielokrotna USA / Kanady / UK / Japonii / Schengen lub stały pobyt UE).",
+            uk: "Потрібна мексиканська віза до поїздки (виняток: чинна багаторазова віза США/Шенген/UK/Канади/Японії або карта сталого побиту ЄС).",
+            de: "Mexikanisches Visum vorab nötig (Ausnahme bei gültigem Mehrfachvisum für USA/Schengen/UK/Kanada/Japan).",
+            en: "Mexican visa required before travel unless holding a qualifying US/Schengen/UK/Canada/Japan multi-entry visa."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [],
+          fee: null
+        };
+      }
+
+      if (countryKey === "dominican_republic") {
+        if (cit === "eu" || cit === "ua") {
+          return {
+            status: "visa_free",
+            headline: L(ADV_STATUS_LABELS.visa_free),
+            summary: L({
+              pl: "Wjazd bezwizowy do 30 dni (karta turystyczna wliczona w bilet). Wszyscy podróżni muszą wypełnić bezpłatny formularz e-Ticket przed wjazdem i wyjazdem.",
+              uk: "Безвізовий в'їзд до 30 днів (туристична картка у квитку). Обов'язково заповніть безкоштовний електронний формуляр e-Ticket!",
+              de: "Visumfrei bis 30 Tage. Alle Reisenden müssen vor Ein- und Ausreise das kostenlose e-Ticket ausfüllen.",
+              en: "Visa-free up to 30 days. Mandatory free digital e-Ticket required before arrival and departure."
+            }),
+            passport: L(ADV_PASSPORT.p6m),
+            highlights: [L({
+              pl: "Wygeneruj QR kod e-Ticket bezpłatnie na eticket.migracion.gob.do.",
+              uk: "Оформлюйте QR-код e-Ticket безкоштовно лише на eticket.migracion.gob.do.",
+              de: "Kostenlosen e-Ticket-QR-Code nur über eticket.migracion.gob.do erstellen.",
+              en: "Complete the free e-Ticket QR form only at eticket.migracion.gob.do."
+            })],
+            fee: null
+          };
+        }
+        return {
+          status: "visa_required",
+          headline: L(ADV_STATUS_LABELS.visa_required),
+          summary: L({
+            pl: "Sprawdź wymóg wizowy (zwolnienia m.in. dla wiz USA/UE/UK) oraz wypełnij obowiązkowy formularz e-Ticket.",
+            uk: "Перевірте візову необхідність (звільнення діє для віз США/ЄС/UK) і заповніть e-Ticket.",
+            de: "Visumpflicht prüfen (oft befreit mit gültigem US-/EU-/UK-Visum) und e-Ticket ausfüllen.",
+            en: "Check visa rules (exemptions for valid US/EU/UK visas) and complete the mandatory e-Ticket."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [],
+          fee: null
+        };
+      }
+
+      if (countryKey === "thailand") {
+        if (cit === "eu" || cit === "ua") {
+          return {
+            status: "visa_free",
+            headline: L(ADV_STATUS_LABELS.visa_free),
+            summary: L({
+              pl: "Bezwizowy pobyt turystyczny do 60 dni. Pamiętaj o cyfrowej karcie przylotu TDAC (Thailand Digital Arrival Card) online przed lotem.",
+              uk: "Безвізовий в'їзд до 60 днів. Потрібно заповнити онлайн цифрову карту прибуття TDAC за 72 години до прильоту.",
+              de: "Visumfrei bis 60 Tage. Digitale Einreisekarte TDAC muss vor Abflug online ausgefüllt werden.",
+              en: "Visa-free up to 60 days. Complete the mandatory Thailand Digital Arrival Card (TDAC) online within 72h before arrival."
+            }),
+            passport: L(ADV_PASSPORT.p6m),
+            highlights: [],
+            fee: null
+          };
+        }
+        return {
+          status: "evisa",
+          headline: L(ADV_STATUS_LABELS.evisa),
+          summary: L({
+            pl: "Sprawdź wymóg e-Wizy / VOA dla swojego paszportu oraz wypełnij kartę przylotu TDAC.",
+            uk: "Перевірте необхідність e-Visa / VOA для вашого паспорта та заповніть карту прибуття TDAC.",
+            de: "e-Visum / VOA prüfen und TDAC-Einreisekarte vor Abflug ausfüllen.",
+            en: "Check e-Visa / VOA eligibility for your passport and submit TDAC before arrival."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [],
+          fee: null
+        };
+      }
+
+      if (countryKey === "maldives") {
+        return {
+          status: "visa_on_arrival",
+          headline: L(ADV_STATUS_LABELS.visa_on_arrival),
+          summary: L({
+            pl: "Bezpłatna 30-dniowa wiza na lotnisku po przylocie dla wszystkich obywateli + obowiązkowa deklaracja IMUGA (na 96h przed wylotem).",
+            uk: "Безкоштовна 30-денна віза по прильоту в аеропорту Мале для всіх громадян + обов'язкова онлайн-декларація IMUGA (за 96 год до вильоту).",
+            de: "Kostenloses 30-Tage-Visum bei Ankunft für alle Nationalitäten + verpflichtende IMUGA-Erklärung (ab 96 Std. vor Abflug).",
+            en: "Free 30-day visa on arrival for all nationalities + mandatory IMUGA traveler declaration within 96h before arrival."
+          }),
+          passport: L(ADV_PASSPORT.p6m),
+          highlights: [],
+          fee: L({ pl: "0 USD (wiza 30 dni)", uk: "0$ (безкоштовна віза 30 дн.)", de: "0 USD (30-Tage-Visum)", en: "$0 (free 30-day visa)" })
+        };
+      }
+
+      // cuba
+      return {
+        status: "evisa",
+        headline: L(ADV_STATUS_LABELS.evisa),
+        summary: L({
+          pl: "Wymagana kubańska e-Wiza / Karta Turysty przed wejściem na pokład, formularz D'Viajeros oraz obowiązkowa polisa medyczna honorowana na Kubie.",
+          uk: "Потрібна кубинська туристична картка / e-Visa до посадки, цифрова анкета D'Viajeros та обов'язкова медстраховка, чинна на Кубі.",
+          de: "Kubanisches e-Visum / Touristenkarte vor Abflug, D'Viajeros-Formular und in Kuba anerkannte Krankenversicherung nötig.",
+          en: "Cuban Tourist Card / e-Visa required before boarding, plus D'Viajeros digital form and valid medical insurance covering Cuba."
+        }),
+        passport: L(ADV_PASSPORT.p6m),
+        highlights: [],
+        fee: L({ pl: "Karta turysty / e-Wiza ~22–30 EUR", uk: "Туристична картка / e-Visa ~22–30 EUR", de: "Touristenkarte / e-Visum ca. 22–30 EUR", en: "Tourist card / e-Visa ~22–30 EUR" })
+      };
+    }
+
+    let currentAdvCit = 'ua';
+    let currentAdvCountry = 'egypt';
+    let currentAdvDays = 7;
+
+    function populateAdvisoryCountries(lang) {
+      const select = document.getElementById('adv-country-select');
+      if (!select) return;
+      const prev = currentAdvCountry;
+      select.innerHTML = ADVISORY_COUNTRIES.map(c => {
+        const label = c.names[lang] || c.names.en;
+        return `<option value="${c.key}">${label}</option>`;
+      }).join('');
+      select.value = prev;
+    }
+
+    function renderAdvisory() {
+      const lang = I18N[currentLang] ? currentLang : 'pl';
+      const ui = I18N[lang].advisoryUi;
+
+      document.getElementById('advisory-title').textContent = ui.title;
+      document.getElementById('advisory-sub').textContent = ui.sub;
+      document.getElementById('adv-cit-label').textContent = ui.citLabel;
+      document.getElementById('adv-cit-eu').textContent = ui.citEu;
+      document.getElementById('adv-cit-ua').textContent = ui.citUa;
+      document.getElementById('adv-cit-other').textContent = ui.citOther;
+      document.getElementById('adv-country-label').textContent = ui.countryLabel;
+      document.getElementById('adv-days-label').textContent = ui.daysLabel;
+      [7, 10, 14].forEach(d => {
+        const btn = document.getElementById(`adv-days-${d}`);
+        if (btn) {
+          btn.textContent = `${d} ${ui.daysSuffix}`;
+          btn.classList.toggle('active', currentAdvDays === d);
+        }
+      });
+      document.querySelectorAll('[data-cit]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cit === currentAdvCit);
+      });
+
+      const visa = getVisaAdvisory(currentAdvCountry, currentAdvCit, lang);
+      const stMeta = ADV_STATUS_LABELS[visa.status] || ADV_STATUS_LABELS.evisa;
+
+      document.getElementById('adv-visa-card-title').textContent = ui.visaCardTitle;
+      const pillEl = document.getElementById('adv-visa-status-pill');
+      pillEl.className = `adv-status-pill ${stMeta.cls}`;
+      pillEl.textContent = stMeta[lang] || stMeta.en;
+
+      document.getElementById('adv-visa-headline').textContent = visa.headline;
+      document.getElementById('adv-visa-summary').textContent = visa.summary;
+      document.getElementById('adv-visa-passport').textContent = visa.passport;
+
+      const hlEl = document.getElementById('adv-visa-highlights');
+      if (visa.highlights && visa.highlights.length) {
+        hlEl.style.display = 'flex';
+        hlEl.innerHTML = visa.highlights.map(item => `<li>${item}</li>`).join('');
+      } else {
+        hlEl.style.display = 'none';
+        hlEl.innerHTML = '';
+      }
+
+      const feeEl = document.getElementById('adv-visa-fee');
+      if (visa.fee) {
+        feeEl.style.display = 'inline-flex';
+        feeEl.textContent = visa.fee;
+      } else {
+        feeEl.style.display = 'none';
+        feeEl.textContent = '';
+      }
+
+      const isLongHaul = ADVISORY_LONG_HAUL.has(currentAdvCountry);
+      const p1 = isLongHaul ? 9 : 5;
+      const p2 = isLongHaul ? 18 : 11;
+      const minCost = currentAdvDays * p1;
+      const maxCost = currentAdvDays * p2;
+
+      document.getElementById('adv-ins-card-title').textContent = ui.insCardTitle;
+      document.getElementById('adv-ins-warning').textContent = ADV_INSURANCE_TEXT.basicWarning[lang] || ADV_INSURANCE_TEXT.basicWarning.en;
+      document.getElementById('adv-ins-recommended').textContent = isLongHaul
+        ? (ADV_INSURANCE_TEXT.recLong[lang] || ADV_INSURANCE_TEXT.recLong.en)
+        : (ADV_INSURANCE_TEXT.recShort[lang] || ADV_INSURANCE_TEXT.recShort.en);
+      document.getElementById('adv-ins-cost').textContent = ADV_INSURANCE_TEXT.costTpl[lang](currentAdvDays, minCost, maxCost, p1, p2);
+
+      document.getElementById('adv-ins-providers-label').textContent = ui.providersLabel;
+      document.getElementById('adv-ins-providers').innerHTML = ADVISORY_PROVIDERS
+        .map(p => `<span class="adv-provider-chip">${p}</span>`)
+        .join('');
+
+      const partnerWrap = document.getElementById('adv-partner-wrap');
+      const partnerBtn = document.getElementById('adv-partner-btn');
+      const cleanPartner = String(INSURANCE_PARTNER_URL || '').trim();
+      if (cleanPartner) {
+        partnerWrap.style.display = 'block';
+        partnerBtn.href = cleanPartner;
+        partnerBtn.textContent = ui.partnerBtn;
+      } else {
+        partnerWrap.style.display = 'none';
+        partnerBtn.href = '#';
+      }
+
+      document.getElementById('adv-disclaimer').textContent = ADV_INSURANCE_TEXT.disclaimer[lang] || ADV_INSURANCE_TEXT.disclaimer.en;
+    }
+
+    function setAdvisoryCitizenship(cit) {
+      if (!['eu', 'ua', 'other'].includes(cit)) return;
+      currentAdvCit = cit;
+      renderAdvisory();
+    }
+
+    function setAdvisoryCountry(countryKey) {
+      if (!ADVISORY_COUNTRIES.some(c => c.key === countryKey)) return;
+      currentAdvCountry = countryKey;
+      renderAdvisory();
+    }
+
+    function setAdvisoryDays(days) {
+      if (![7, 10, 14].includes(Number(days))) return;
+      currentAdvDays = Number(days);
+      renderAdvisory();
+    }
 
     let currentLang = 'pl';
     let currentDest = 'egypt';
@@ -2503,6 +3707,8 @@
       document.getElementById('foot-support-label').textContent = t.footSupportLabel;
       document.getElementById('foot-disclaimer').textContent = t.footDisclaimer;
 
+      populateAdvisoryCountries(resolved);
+      renderAdvisory();
       renderChart(currentDest);
     }
 
