@@ -51,61 +51,69 @@
   <script>
     const DOCS = {
       pl: `<h1>Polityka prywatności (RODO)</h1>
-        <p><strong>Administrator:</strong> ZloyFenix Apps · Kontakt: <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a></p>
+        <p><strong>Administrator:</strong> ZloyFenix Apps · Kontakt: <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a><br><strong>Ostatnia aktualizacja:</strong> grudzień 2026</p>
         <h2>1. Anonimowość i brak konta</h2>
         <p>Aplikacja TourDrop działa bez rejestracji konta, imienia i nazwiska oraz haseł. Przy pierwszym uruchomieniu generowane jest lokalne, anonimowe ID urządzenia (UUID v4).</p>
         <h2>2. Zakres przetwarzanych danych</h2>
         <ul>
           <li><strong>Device ID (UUID v4):</strong> zapisywany w celu obsługi Twoich UrlopRadarów, Ulubionych, wybranego języka i waluty.</li>
           <li><strong>Opcjonalny adres e-mail / Telegram:</strong> podawane dobrowolnie wyłącznie w celu wysyłania krótkich powiadomień o spadkach cen z Twoich UrlopRadarów.</li>
+          <li><strong>Powiadomienia push (Firebase Cloud Messaging, Google LLC):</strong> w celu dostarczania powiadomień push o spadkach cen na urządzeniu generowany jest techniczny token FCM, który jest przechowywany na serwerze TourDrop i przekazywany wyłącznie do realizacji tych powiadomień.</li>
+          <li><strong>Subskrypcje TourDrop PRO (Google Play Billing i RevenueCat, Inc.):</strong> płatności kartą obsługuje wyłącznie Google Play — TourDrop nie otrzymuje ani nie przechowuje żadnych danych płatniczych. Do aktywacji, weryfikacji ważności oraz przywracania statusu PRO wykorzystywana jest usługa techniczna RevenueCat, która przetwarza wyłącznie anonimowy <code>device_id</code> oraz status/historię zakupów (bez reklam i bez sprzedaży danych podmiotom trzecim).</li>
           <li><strong>Statystyki kliknięć partnerskich (art. 6 ust. 1 lit. f RODO):</strong> po kliknięciu „Przejdź do rezerwacji” zapisujemy losowy parametr <code>subid</code>, klucz oferty, organizatora i cenę bez przekazywania danych osobowych ani adresów IP partnerom.</li>
         </ul>
         <h2>3. Brak ukrytych marż i niezależność</h2>
         <p>TourDrop nie sprzedaje wycieczek i nie dolicza żadnej prowizji do ceny wyjazdu. Nie jesteśmy oficjalną aplikacją Wakacje.pl, TUI, Itaka ani Coral Travel.</p>
-        <h2>4. Usuwanie danych</h2>
-        <p>Możesz w każdej chwili usunąć zapisany e-mail w Ustawieniach aplikacji lub zażądać usunięcia danych powiązanych z Device ID pisząc na <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a>.</p>`,
+        <h2>4. Usuwanie danych i bezpieczeństwo</h2>
+        <p>Wszystkie dane są przesyłane wyłącznie przez szyfrowane połączenie HTTPS/TLS. Możesz w każdej chwili usunąć zapisany e-mail w Ustawieniach aplikacji lub zażądać usunięcia danych powiązanych z Device ID, pisząc na <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a>.</p>`,
       uk: `<h1>Політика конфіденційності (RODO / GDPR)</h1>
-        <p><strong>Розробник:</strong> ZloyFenix Apps · Контакт: <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a></p>
+        <p><strong>Розробник:</strong> ZloyFenix Apps · Контакт: <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a><br><strong>Останнє оновлення:</strong> грудень 2026</p>
         <h2>1. Робота без акаунта та паролів</h2>
         <p>Застосунок TourDrop не вимагає реєстрації, логіна чи пароля. На пристрої локально генерується анонімний ідентифікатор <code>device_id</code> (UUID v4).</p>
         <h2>2. Які дані ми обробляємо</h2>
         <ul>
           <li><strong>Анонімний Device ID:</strong> використовується для синхронізації ваших Радарів цін, Обраного, мови та валюти.</li>
           <li><strong>Опціональний Email / Telegram:</strong> надаються виключно за вашим бажанням для отримання коротких сповіщень про падіння цін.</li>
+          <li><strong>Push-сповіщення (Firebase Cloud Messaging, Google LLC):</strong> для доставки push-сповіщень про зниження цін на пристрої формується технічний FCM-токен, який зберігається на сервері TourDrop і передається виключно для доставки сповіщень.</li>
+          <li><strong>Підписки TourDrop PRO (Google Play Billing та RevenueCat, Inc.):</strong> оплату банківською карткою обробляє виключно Google Play — TourDrop не отримує та не зберігає платіжних реквізитів. Для активації, перевірки дійсності та відновлення статусу PRO використовується технічний сервіс RevenueCat, який обробляє анонімний <code>device_id</code> та історію/статус покупок (без реклами та без продажу даних третім особам).</li>
           <li><strong>Анонімна статистика переходів (ст. 6(1)(f) RODO):</strong> під час натискання «Перейти до бронювання» фіксується випадковий <code>subid</code>, ключ туру, оператор і ціна без передачі персональних даних чи IP-адрес туроператорам.</li>
         </ul>
         <h2>3. Незалежність і 0% націнки</h2>
         <p>TourDrop не продає тури та не додає націнки. Застосунок не є офіційним додатком Wakacje.pl, TUI, Itaka або Coral Travel.</p>
-        <h2>4. Видалення даних</h2>
-        <p>Ви можете очистити email у Налаштуваннях або подати запит на видалення даних за Device ID на <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a>.</p>`,
+        <h2>4. Видалення даних і захист передачі</h2>
+        <p>Усі дані передаються виключно через шифроване з'єднання HTTPS/TLS. Ви можете очистити email у Налаштуваннях або подати запит на видалення даних за Device ID на <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a>.</p>`,
       de: `<h1>Datenschutzerklärung (DSGVO / RODO)</h1>
-        <p><strong>Anbieter:</strong> ZloyFenix Apps · Kontakt: <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a></p>
+        <p><strong>Anbieter:</strong> ZloyFenix Apps · Kontakt: <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a><br><strong>Zuletzt aktualisiert:</strong> Dezember 2026</p>
         <h2>1. Keine Kontoregistrierung</h2>
         <p>TourDrop funktioniert vollständig ohne Benutzerkonto oder Passwort. Auf dem Gerät wird lediglich eine anonyme Geräte-ID (UUID v4) erzeugt.</p>
         <h2>2. Verarbeitete Daten</h2>
         <ul>
           <li><strong>Anonyme Geräte-ID:</strong> zur Speicherung deiner UrlaubRadare, Favoriten, Sprache und Währung.</li>
           <li><strong>Optionale E-Mail / Telegram-Verknüpfung:</strong> freiwillig angegeben, ausschließlich zum Versand kurzer Preissturz-Meldungen.</li>
+          <li><strong>Push-Benachrichtigungen (Firebase Cloud Messaging, Google LLC):</strong> Zur Zustellung von Preissturz-Push-Meldungen wird auf dem Gerät ein technisches FCM-Token erzeugt, auf dem TourDrop-Server gespeichert und ausschließlich zum Versand der Benachrichtigungen verwendet.</li>
+          <li><strong>TourDrop PRO-Abonnements (Google Play Billing &amp; RevenueCat, Inc.):</strong> Kartenzahlungen werden ausschließlich über Google Play abgewickelt — TourDrop erhält oder speichert keine Zahlungsdaten. Zur Aktivierung, Gültigkeitsprüfung und Wiederherstellung des PRO-Status nutzt der technische Dienst RevenueCat lediglich die anonyme <code>device_id</code> sowie den Kaufstatus/-verlauf (ohne Werbung und ohne Datenverkauf an Dritte).</li>
           <li><strong>Anonyme Partner-Klickstatistik (Art. 6 Abs. 1 lit. f DSGVO):</strong> Beim Klick auf „Zur Buchung“ werden eine zufällige <code>subid</code>, der Angebots-Key, der Veranstalter und der Preis protokolliert, ohne personenbezogene Daten oder IP-Adressen weiterzugeben.</li>
         </ul>
         <h2>3. Unabhängigkeit &amp; 0% Aufschlag</h2>
         <p>TourDrop verkauft keine Reisen und erhebt keine Provision auf den Reisepreis. Keine offizielle App von Wakacje.pl, TUI, Itaka oder Coral Travel.</p>
-        <h2>4. Datenlöschung</h2>
-        <p>Anfragen zur Datenlöschung unter Angabe der Geräte-ID an <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a>.</p>`,
+        <h2>4. Datenlöschung &amp; Übertragungssicherheit</h2>
+        <p>Alle Daten werden ausschließlich über eine verschlüsselte HTTPS/TLS-Verbindung übertragen. Du kannst deine E-Mail-Adresse jederzeit in den Einstellungen löschen oder die Löschung deiner Daten unter Angabe der Geräte-ID anfordern unter <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a>.</p>`,
       en: `<h1>Privacy Policy (GDPR / RODO)</h1>
-        <p><strong>Controller:</strong> ZloyFenix Apps · Contact: <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a></p>
+        <p><strong>Controller:</strong> ZloyFenix Apps · Contact: <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a><br><strong>Last updated:</strong> December 2026</p>
         <h2>1. No Accounts or Passwords</h2>
         <p>TourDrop operates without registration. An anonymous Device ID (UUID v4) is generated locally on first launch.</p>
         <h2>2. Data We Process</h2>
         <ul>
           <li><strong>Anonymous Device ID:</strong> stores your Price Radars, Favorites, language, and currency preferences.</li>
           <li><strong>Optional Email / Telegram Link:</strong> provided voluntarily solely to deliver price-drop alerts.</li>
+          <li><strong>Push Notifications (Firebase Cloud Messaging, Google LLC):</strong> to deliver price-drop push notifications on your device, a technical FCM token is generated, stored on the TourDrop server, and transmitted solely to deliver alerts.</li>
+          <li><strong>TourDrop PRO Subscriptions (Google Play Billing &amp; RevenueCat, Inc.):</strong> card payments are processed exclusively by Google Play — TourDrop does not receive or store payment card details. To activate, validate, and restore PRO status, the technical service RevenueCat processes your anonymous <code>device_id</code> and purchase status/history (with no advertising and no data sale to third parties).</li>
           <li><strong>Anonymous Affiliate Click Metrics (GDPR Art. 6(1)(f)):</strong> clicking "Go to booking" records a random <code>subid</code>, offer key, operator, and price without sharing personal identity or IP addresses with tour partners.</li>
         </ul>
         <h2>3. Zero Markup &amp; Independence</h2>
         <p>TourDrop does not sell tours or add markups, and is not affiliated with Wakacje.pl, TUI, Itaka, or Coral Travel.</p>
-        <h2>4. Data Deletion</h2>
-        <p>You can clear your optional email in Settings or request deletion by Device ID at <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a>.</p>`
+        <h2>4. Data Deletion &amp; Encryption</h2>
+        <p>All data is transmitted exclusively over encrypted HTTPS/TLS connections. You can clear your optional email in Settings or request deletion by Device ID at <a href="mailto:tourdrop.support@gmail.com">tourdrop.support@gmail.com</a>.</p>`
     };
     function setLang(lang) {
       localStorage.setItem('td_lang', lang);
